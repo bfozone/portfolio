@@ -214,19 +214,21 @@ button:focus-visible {
   border-radius: 4px;
 }
 
-/* Skip link for accessibility */
+/* Skip link for accessibility. Shifted up by its own height rather than a
+   fixed offset, so no sliver shows whatever its font and padding. */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: 0;
   left: 0;
   padding: 8px 16px;
   background: var(--ctp-mauve);
   color: #11111b;
   font-weight: 500;
   z-index: 100;
-  transition: top 0.3s;
+  transform: translateY(-100%);
+  transition: transform 0.3s;
 }
 
 .skip-link:focus {
-  top: 0;
+  transform: translateY(0);
 }
