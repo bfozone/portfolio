@@ -68,7 +68,7 @@ import { projects, personalProjects } from "../data/resume";
 
             <div class="space-y-2 mb-4">
               {project.description.map((desc) => (
-                <p class="text-sm text-[var(--gb-fg3)] leading-relaxed text-justify">
+                <p class="text-sm text-[var(--gb-fg3)] leading-relaxed sm:text-justify">
                   {desc}
                 </p>
               ))}
@@ -79,7 +79,7 @@ import { projects, personalProjects } from "../data/resume";
                 <span class="font-mono text-[var(--gb-green)]">
                   &gt; impact:
                 </span>{" "}
-                <span class="text-[var(--gb-fg3)] text-justify">
+                <span class="text-[var(--gb-fg3)] sm:text-justify">
                   {project.impact}
                 </span>
               </p>
@@ -120,7 +120,7 @@ import { projects, personalProjects } from "../data/resume";
               <p class="text-sm text-[var(--gb-aqua)]">{project.subtitle}</p>
             </div>
 
-            <p class="text-sm text-[var(--gb-fg3)] leading-relaxed text-justify mb-4">
+            <p class="text-sm text-[var(--gb-fg3)] leading-relaxed sm:text-justify mb-4">
               {project.description}
             </p>
 
