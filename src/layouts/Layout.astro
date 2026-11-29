@@ -107,11 +107,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
 
     <!-- Analytics -->
-    <script
-      defer
-      src="https://analytics.cerberusrisk.io/script.js"
-      data-website-id="89e18473-86da-42a3-80a4-0c58c769cc02"
-    ></script>
+    {
+      // Production builds only, so local dev visits aren't counted.
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://analytics.cerberusrisk.io/script.js"
+          data-website-id="89e18473-86da-42a3-80a4-0c58c769cc02"
+        />
+      )
+    }
   </head>
   <body>
     <a href="#main-content" class="skip-link">
