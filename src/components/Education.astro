@@ -2,10 +2,10 @@
 import { education, additional } from "../data/resume";
 ---
 
-<section id="education" class="py-20 bg-[var(--gb-bg0-h)]">
+<section id="education" class="py-20 bg-bg0-h">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
-      <h2 class="font-mono text-sm text-[var(--gb-green)] mb-12">
+      <h2 class="font-mono text-sm text-green mb-12">
         &gt; cogitator.education
       </h2>
     </div>
@@ -13,28 +13,26 @@ import { education, additional } from "../data/resume";
     <div class="grid gap-6 md:grid-cols-2 mb-12">
       {education.map((edu, index) => (
         <div
-          class="fade-in bg-[var(--gb-bg0)] border border-[var(--gb-bg2)] rounded-lg p-6 hover:border-[var(--color-accent)] transition-colors duration-200"
+          class="fade-in bg-bg0 border border-bg2 rounded-lg p-6 hover:border-accent transition-colors duration-200"
           style={`transition-delay: ${index * 100}ms`}
         >
           <div class="flex items-start justify-between gap-4 mb-3">
-            <h3 class="text-lg font-semibold text-[var(--gb-fg1)]">
-              {edu.degree}
-            </h3>
-            <span class="font-mono text-sm text-[var(--gb-green)] whitespace-nowrap">
+            <h3 class="text-lg font-semibold text-fg1">{edu.degree}</h3>
+            <span class="font-mono text-sm text-green whitespace-nowrap">
               {edu.period}
             </span>
           </div>
 
-          <p class="text-[var(--gb-aqua)] font-medium mb-1">{edu.field}</p>
-          <p class="text-sm text-[var(--gb-fg3)] mb-3">
+          <p class="text-aqua font-medium mb-1">{edu.field}</p>
+          <p class="text-sm text-fg3 mb-3">
             {edu.school} · {edu.location}
           </p>
 
           {edu.thesis && (
-            <div class="pt-3 border-t border-[var(--gb-bg2)]">
+            <div class="pt-3 border-t border-bg2">
               <p class="text-sm">
-                <span class="font-mono text-[var(--gb-fg3)]">Thesis:</span>{" "}
-                <span class="text-[var(--gb-fg3)] italic sm:text-justify">
+                <span class="font-mono text-fg3">Thesis:</span>{" "}
+                <span class="text-fg3 italic sm:text-justify">
                   {edu.thesis}
                 </span>
               </p>
@@ -47,14 +45,14 @@ import { education, additional } from "../data/resume";
     <!-- Certifications -->
     {additional.certifications.length > 0 && (
       <div class="fade-in">
-        <h3 class="font-mono text-sm text-[var(--gb-green)] mb-4">
+        <h3 class="font-mono text-sm text-green mb-4">
           &gt; cogitator.certifications
         </h3>
         <div class="flex flex-wrap gap-4">
           {additional.certifications.map((cert) => (
-            <div class="bg-[var(--gb-bg0)] border border-[var(--gb-bg2)] rounded-lg px-4 py-3 hover:border-[var(--color-accent)] transition-colors duration-200">
-              <p class="font-medium text-[var(--gb-fg1)]">{cert.name}</p>
-              <p class="text-sm text-[var(--gb-fg3)]">
+            <div class="bg-bg0 border border-bg2 rounded-lg px-4 py-3 hover:border-accent transition-colors duration-200">
+              <p class="font-medium text-fg1">{cert.name}</p>
+              <p class="text-sm text-fg3">
                 {cert.status}
                 {cert.completed && ` · ${cert.completed}`}
                 {cert.expected && ` · Expected ${cert.expected}`}
@@ -64,7 +62,7 @@ import { education, additional } from "../data/resume";
                   href={cert.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="font-mono text-sm text-[var(--gb-green)] hover:text-[var(--color-accent)] transition-colors mt-2 inline-block"
+                  class="font-mono text-sm text-green hover:text-accent transition-colors mt-2 inline-block"
                 >
                   &gt; {cert.name.match(/\(([^)]+)\)/)?.[1] || cert.name}
                 </a>

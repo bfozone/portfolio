@@ -4,14 +4,14 @@ import { skills } from "../data/resume";
 // Gruvbox has seven accents for eight categories, so green repeats, on
 // opposite corners of the two-column grid (first and last on mobile).
 const categoryColors: Record<string, string> = {
-  Risk: "var(--gb-green)",
-  Quantitative: "var(--gb-aqua)",
-  Languages: "var(--gb-purple)",
-  "Frameworks & Libraries": "var(--gb-red)",
-  "Data Infrastructure": "var(--gb-blue)",
-  Platforms: "var(--gb-yellow)",
-  DevOps: "var(--gb-orange)",
-  "ML & LLMs": "var(--gb-green)",
+  Risk: "text-green",
+  Quantitative: "text-aqua",
+  Languages: "text-purple",
+  "Frameworks & Libraries": "text-red",
+  "Data Infrastructure": "text-blue",
+  Platforms: "text-yellow",
+  DevOps: "text-orange",
+  "ML & LLMs": "text-green",
 };
 
 const entries = Object.entries(skills);
@@ -22,20 +22,18 @@ const columns = [entries.slice(0, half), entries.slice(half)];
 <section id="skills" class="py-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
-      <h2 class="font-mono text-sm text-[var(--gb-green)] mb-12">
-        &gt; cogitator.skills
-      </h2>
+      <h2 class="font-mono text-sm text-green mb-12">&gt; cogitator.skills</h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
       {columns.map((col, colIdx) => (
         <div class="flex flex-col gap-3">
           {col.map(([category, text], innerIdx) => {
-            const color = categoryColors[category] || "var(--color-accent)";
+            const color = categoryColors[category] || "text-accent";
             const globalIdx = colIdx * half + innerIdx;
             return (
               <div
-                class="fade-in skill-accordion bg-[var(--gb-bg0-h)] border border-[var(--gb-bg2)] rounded-lg overflow-hidden hover:border-[var(--color-accent)] transition-colors duration-200"
+                class="fade-in skill-accordion bg-bg0-h border border-bg2 rounded-lg overflow-hidden hover:border-accent transition-colors duration-200"
                 style={`transition-delay: ${globalIdx * 100}ms`}
               >
                 <h3>
@@ -46,14 +44,15 @@ const columns = [entries.slice(0, half), entries.slice(half)];
                     aria-controls={`skill-content-${globalIdx}`}
                   >
                     <span
-                      class="font-mono text-sm font-semibold"
-                      style={`color: ${color}`}
+                      class:list={["font-mono text-sm font-semibold", color]}
                     >
                       {category}
                     </span>
                     <svg
-                      class="skill-chevron w-4 h-4 transition-transform duration-200"
-                      style={`color: ${color}`}
+                      class:list={[
+                        "skill-chevron w-4 h-4 transition-transform duration-200",
+                        color,
+                      ]}
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2"
@@ -69,7 +68,7 @@ const columns = [entries.slice(0, half), entries.slice(half)];
                   inert
                 >
                   <div class="px-6 pb-4">
-                    <p class="text-sm text-[var(--gb-fg3)] leading-relaxed sm:text-justify">
+                    <p class="text-sm text-fg3 leading-relaxed sm:text-justify">
                       {text}
                     </p>
                   </div>

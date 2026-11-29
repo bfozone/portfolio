@@ -6,7 +6,7 @@ import { projects, personalProjects } from "../data/resume";
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
       <div class="flex items-center gap-2 mb-12 font-mono text-sm">
-        <h2 class="text-[var(--gb-green)]">&gt; cogitator.projects</h2>
+        <h2 class="text-green">&gt; cogitator.projects</h2>
         <div
           class="flex items-center gap-2"
           role="tablist"
@@ -14,7 +14,7 @@ import { projects, personalProjects } from "../data/resume";
         >
           <button
             id="tab-work"
-            class="project-tab ml-4 px-2 py-1 text-[var(--color-accent)] border-b-2 border-[var(--color-accent)]"
+            class="project-tab ml-4 px-2 py-1 text-accent border-b-2 border-accent"
             data-tab="work"
             role="tab"
             aria-selected="true"
@@ -25,7 +25,7 @@ import { projects, personalProjects } from "../data/resume";
           </button>
           <button
             id="tab-personal"
-            class="project-tab px-2 py-1 text-[var(--gb-fg3)] border-b-2 border-transparent hover:text-[var(--color-accent)] transition-colors"
+            class="project-tab px-2 py-1 text-fg3 border-b-2 border-transparent hover:text-accent transition-colors"
             data-tab="personal"
             role="tab"
             aria-selected="false"
@@ -49,46 +49,42 @@ import { projects, personalProjects } from "../data/resume";
       <div class="grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
           <div
-            class="fade-in group bg-[var(--gb-bg0-h)] border border-[var(--gb-bg2)] rounded-lg p-6 hover:border-[var(--color-accent)] transition-colors duration-200"
+            class="fade-in group bg-bg0-h border border-bg2 rounded-lg p-6 hover:border-accent transition-colors duration-200"
             style={`transition-delay: ${index * 100}ms`}
           >
             <div class="flex items-start justify-between gap-4 mb-4">
               <div>
-                <h3 class="text-lg font-semibold text-[var(--gb-fg1)] group-hover:text-[var(--color-accent)] transition-colors">
+                <h3 class="text-lg font-semibold text-fg1 group-hover:text-accent transition-colors">
                   {project.name}
                 </h3>
-                <p class="text-sm text-[var(--gb-aqua)]">{project.subtitle}</p>
+                <p class="text-sm text-aqua">{project.subtitle}</p>
               </div>
-              <span class="font-mono text-xs text-[var(--gb-fg3)] whitespace-nowrap">
+              <span class="font-mono text-xs text-fg3 whitespace-nowrap">
                 {project.period}
               </span>
             </div>
 
-            <p class="text-sm text-[var(--gb-fg3)] mb-2">{project.company}</p>
+            <p class="text-sm text-fg3 mb-2">{project.company}</p>
 
             <div class="space-y-2 mb-4">
               {project.description.map((desc) => (
-                <p class="text-sm text-[var(--gb-fg3)] leading-relaxed sm:text-justify">
+                <p class="text-sm text-fg3 leading-relaxed sm:text-justify">
                   {desc}
                 </p>
               ))}
             </div>
 
-            <div class="bg-[var(--gb-bg0)] border border-[var(--gb-bg2)] rounded p-3 mb-4">
+            <div class="bg-bg0 border border-bg2 rounded p-3 mb-4">
               <p class="text-sm">
-                <span class="font-mono text-[var(--gb-green)]">
-                  &gt; impact:
-                </span>{" "}
-                <span class="text-[var(--gb-fg3)] sm:text-justify">
-                  {project.impact}
-                </span>
+                <span class="font-mono text-green">&gt; impact:</span>{" "}
+                <span class="text-fg3 sm:text-justify">{project.impact}</span>
               </p>
             </div>
 
             {project.techStack && (
               <div class="flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
-                  <span class="px-2 py-1 text-xs font-mono bg-[var(--gb-bg0)] text-[var(--gb-aqua)] rounded border border-[var(--gb-bg2)] cursor-default">
+                  <span class="px-2 py-1 text-xs font-mono bg-bg0 text-aqua rounded border border-bg2 cursor-default">
                     {tech}
                   </span>
                 ))}
@@ -110,23 +106,23 @@ import { projects, personalProjects } from "../data/resume";
       <div class="grid gap-6 md:grid-cols-2">
         {personalProjects.map((project, index) => (
           <div
-            class="fade-in group bg-[var(--gb-bg0-h)] border border-[var(--gb-bg2)] rounded-lg p-6 hover:border-[var(--color-accent)] transition-colors duration-200"
+            class="fade-in group bg-bg0-h border border-bg2 rounded-lg p-6 hover:border-accent transition-colors duration-200"
             style={`transition-delay: ${index * 100}ms`}
           >
             <div class="mb-4">
-              <h3 class="text-lg font-semibold text-[var(--gb-fg1)] group-hover:text-[var(--color-accent)] transition-colors">
+              <h3 class="text-lg font-semibold text-fg1 group-hover:text-accent transition-colors">
                 {project.name}
               </h3>
-              <p class="text-sm text-[var(--gb-aqua)]">{project.subtitle}</p>
+              <p class="text-sm text-aqua">{project.subtitle}</p>
             </div>
 
-            <p class="text-sm text-[var(--gb-fg3)] leading-relaxed sm:text-justify mb-4">
+            <p class="text-sm text-fg3 leading-relaxed sm:text-justify mb-4">
               {project.description}
             </p>
 
             <div class="flex flex-wrap gap-2 mb-4">
               {project.techStack.map((tech) => (
-                <span class="px-2 py-1 text-xs font-mono bg-[var(--gb-bg0)] text-[var(--gb-aqua)] rounded border border-[var(--gb-bg2)] cursor-default">
+                <span class="px-2 py-1 text-xs font-mono bg-bg0 text-aqua rounded border border-bg2 cursor-default">
                   {tech}
                 </span>
               ))}
@@ -138,7 +134,7 @@ import { projects, personalProjects } from "../data/resume";
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[var(--gb-green)] hover:text-[var(--color-accent)] transition-colors"
+                  class="text-green hover:text-accent transition-colors"
                 >
                   &gt; demo
                 </a>
@@ -148,7 +144,7 @@ import { projects, personalProjects } from "../data/resume";
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[var(--gb-green)] hover:text-[var(--color-accent)] transition-colors"
+                  class="text-green hover:text-accent transition-colors"
                 >
                   &gt; github
                 </a>
@@ -171,19 +167,13 @@ import { projects, personalProjects } from "../data/resume";
 
       // Update tab styles
       tabs.forEach((t) => {
-        t.classList.remove(
-          "text-[var(--color-accent)]",
-          "border-[var(--color-accent)]",
-        );
-        t.classList.add("text-[var(--gb-fg3)]", "border-transparent");
+        t.classList.remove("text-accent", "border-accent");
+        t.classList.add("text-fg3", "border-transparent");
         t.setAttribute("aria-selected", "false");
         t.setAttribute("tabindex", "-1");
       });
-      tab.classList.remove("text-[var(--gb-fg3)]", "border-transparent");
-      tab.classList.add(
-        "text-[var(--color-accent)]",
-        "border-[var(--color-accent)]",
-      );
+      tab.classList.remove("text-fg3", "border-transparent");
+      tab.classList.add("text-accent", "border-accent");
       tab.setAttribute("aria-selected", "true");
       tab.setAttribute("tabindex", "0");
 

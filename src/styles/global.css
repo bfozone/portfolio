@@ -30,15 +30,6 @@
   --gb-purple: #d3869b;
   --gb-aqua: #8ec07c;
   --gb-orange: #fe8019;
-
-  /* Semantic colors. To change the site's accent, change --color-accent. */
-  --color-bg: var(--gb-bg0);
-  --color-text: var(--gb-fg1);
-  --color-accent: var(--gb-orange);
-  /* Hover moves away from the background: brighter in dark mode. */
-  --color-accent-hover: var(--gb-yellow);
-  /* Text on an accent-colored background (buttons, selection, skip link) */
-  --color-on-accent: var(--gb-bg0);
 }
 
 /* Gruvbox light: bg0 #fbf1c7, accents are the "faded" set */
@@ -67,6 +58,47 @@
   /* Hover moves away from the background: darker in light mode (faded
      yellow is too light to read on cream). */
   --color-accent-hover: var(--gb-red);
+}
+
+/* The palette as Tailwind colors, so classes read text-fg3 instead of an
+   arbitrary var() value. "inline" compiles text-fg3 to
+   color: var(--gb-fg3), so the class follows the theme switch. The first
+   line drops Tailwind's default palette, leaving only these colors. */
+@theme inline {
+  --color-*: initial;
+  --color-bg0-h: var(--gb-bg0-h);
+  --color-bg0: var(--gb-bg0);
+  --color-bg0-s: var(--gb-bg0-s);
+  --color-bg1: var(--gb-bg1);
+  --color-bg2: var(--gb-bg2);
+  --color-bg3: var(--gb-bg3);
+  --color-bg4: var(--gb-bg4);
+  --color-fg0: var(--gb-fg0);
+  --color-fg1: var(--gb-fg1);
+  --color-fg2: var(--gb-fg2);
+  --color-fg3: var(--gb-fg3);
+  --color-fg4: var(--gb-fg4);
+  --color-gray: var(--gb-gray);
+  --color-red: var(--gb-red);
+  --color-green: var(--gb-green);
+  --color-yellow: var(--gb-yellow);
+  --color-blue: var(--gb-blue);
+  --color-purple: var(--gb-purple);
+  --color-aqua: var(--gb-aqua);
+  --color-orange: var(--gb-orange);
+}
+
+/* Semantic colors (text-accent, hover:bg-accent-hover). To change the
+   site's accent, change --color-accent. Not inline: these stay variables,
+   so the light theme can override --color-accent-hover above. */
+@theme {
+  --color-bg: var(--gb-bg0);
+  --color-text: var(--gb-fg1);
+  --color-accent: var(--gb-orange);
+  /* Hover moves away from the background: brighter in dark mode. */
+  --color-accent-hover: var(--gb-yellow);
+  /* Text on an accent-colored background (buttons, selection, skip link) */
+  --color-on-accent: var(--gb-bg0);
 }
 
 /* Base styles */
