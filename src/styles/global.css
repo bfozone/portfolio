@@ -5,78 +5,68 @@
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Gruvbox (github.com/morhetz/gruvbox), medium contrast. Names follow the
+   upstream palette; each mode gives them its own values, so components use
+   one name in both themes. bg0-h/bg0-s are the hard/soft backgrounds. */
 :root {
-  /* Catppuccin Mocha */
-  --ctp-rosewater: #f5e0dc;
-  --ctp-flamingo: #f2cdcd;
-  --ctp-pink: #f5c2e7;
-  --ctp-mauve: #cba6f7;
-  --ctp-red: #f38ba8;
-  --ctp-maroon: #eba0ac;
-  --ctp-peach: #fab387;
-  --ctp-yellow: #f9e2af;
-  --ctp-green: #a6e3a1;
-  --ctp-teal: #94e2d5;
-  --ctp-sky: #89dceb;
-  --ctp-sapphire: #74c7ec;
-  --ctp-blue: #89b4fa;
-  --ctp-lavender: #b4befe;
-  --ctp-text: #cdd6f4;
-  --ctp-subtext1: #bac2de;
-  --ctp-subtext0: #a6adc8;
-  --ctp-overlay2: #9399b2;
-  --ctp-overlay1: #7f849c;
-  --ctp-overlay0: #6c7086;
-  --ctp-surface2: #585b70;
-  --ctp-surface1: #45475a;
-  --ctp-surface0: #313244;
-  --ctp-base: #1e1e2e;
-  --ctp-mantle: #181825;
-  --ctp-crust: #11111b;
+  /* Gruvbox dark: bg0 #282828, accents are the "bright" set */
+  --gb-bg0-h: #1d2021;
+  --gb-bg0: #282828;
+  --gb-bg0-s: #32302f;
+  --gb-bg1: #3c3836;
+  --gb-bg2: #504945;
+  --gb-bg3: #665c54;
+  --gb-bg4: #7c6f64;
+  --gb-fg0: #fbf1c7;
+  --gb-fg1: #ebdbb2;
+  --gb-fg2: #d5c4a1;
+  --gb-fg3: #bdae93;
+  --gb-fg4: #a89984;
+  --gb-gray: #928374;
+  --gb-red: #fb4934;
+  --gb-green: #b8bb26;
+  --gb-yellow: #fabd2f;
+  --gb-blue: #83a598;
+  --gb-purple: #d3869b;
+  --gb-aqua: #8ec07c;
+  --gb-orange: #fe8019;
 
-  /* Semantic colors (dark mode default) */
-  --color-bg: var(--ctp-base);
-  --color-surface: var(--ctp-mantle);
-  --color-surface-hover: var(--ctp-surface0);
-  --color-text: var(--ctp-text);
-  --color-text-muted: var(--ctp-subtext0);
-  --color-accent: var(--ctp-mauve);
-  --color-accent-hover: var(--ctp-pink);
-  --color-green: var(--ctp-green);
-  --color-teal: var(--ctp-teal);
-  --color-peach: var(--ctp-peach);
-  --color-blue: var(--ctp-blue);
-  --color-border: var(--ctp-surface1);
+  /* Semantic colors. To change the site's accent, change --color-accent. */
+  --color-bg: var(--gb-bg0);
+  --color-text: var(--gb-fg1);
+  --color-accent: var(--gb-orange);
+  /* Hover moves away from the background: brighter in dark mode. */
+  --color-accent-hover: var(--gb-yellow);
+  /* Text on an accent-colored background (buttons, selection, skip link) */
+  --color-on-accent: var(--gb-bg0);
 }
 
-/* Catppuccin Latte (light mode) */
+/* Gruvbox light: bg0 #fbf1c7, accents are the "faded" set */
 [data-theme="light"] {
-  --ctp-rosewater: #dc8a78;
-  --ctp-flamingo: #dd7878;
-  --ctp-pink: #ea76cb;
-  --ctp-mauve: #8839ef;
-  --ctp-red: #d20f39;
-  --ctp-maroon: #e64553;
-  --ctp-peach: #fe640b;
-  --ctp-yellow: #df8e1d;
-  --ctp-green: #40a02b;
-  --ctp-teal: #179299;
-  --ctp-sky: #04a5e5;
-  --ctp-sapphire: #209fb5;
-  --ctp-blue: #1e66f5;
-  --ctp-lavender: #7287fd;
-  --ctp-text: #4c4f69;
-  --ctp-subtext1: #5c5f77;
-  --ctp-subtext0: #6c6f85;
-  --ctp-overlay2: #7c7f93;
-  --ctp-overlay1: #8c8fa1;
-  --ctp-overlay0: #9ca0b0;
-  --ctp-surface2: #acb0be;
-  --ctp-surface1: #bcc0cc;
-  --ctp-surface0: #ccd0da;
-  --ctp-base: #eff1f5;
-  --ctp-mantle: #e6e9ef;
-  --ctp-crust: #dce0e8;
+  --gb-bg0-h: #f9f5d7;
+  --gb-bg0: #fbf1c7;
+  --gb-bg0-s: #f2e5bc;
+  --gb-bg1: #ebdbb2;
+  --gb-bg2: #d5c4a1;
+  --gb-bg3: #bdae93;
+  --gb-bg4: #a89984;
+  --gb-fg0: #282828;
+  --gb-fg1: #3c3836;
+  --gb-fg2: #504945;
+  --gb-fg3: #665c54;
+  --gb-fg4: #7c6f64;
+  --gb-gray: #928374;
+  --gb-red: #9d0006;
+  --gb-green: #79740e;
+  --gb-yellow: #b57614;
+  --gb-blue: #076678;
+  --gb-purple: #8f3f71;
+  --gb-aqua: #427b58;
+  --gb-orange: #af3a03;
+
+  /* Hover moves away from the background: darker in light mode (faded
+     yellow is too light to read on cream). */
+  --color-accent-hover: var(--gb-red);
 }
 
 /* Base styles */
@@ -106,22 +96,22 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--ctp-mantle);
+  background: var(--gb-bg0-h);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ctp-surface2);
+  background: var(--gb-bg3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ctp-overlay0);
+  background: var(--gb-bg4);
 }
 
 /* Selection */
 ::selection {
-  background-color: var(--ctp-mauve);
-  color: var(--ctp-crust);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* Animation utilities */
@@ -170,7 +160,7 @@ a:hover {
 @keyframes pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 var(--ctp-mauve);
+    box-shadow: 0 0 0 0 var(--color-accent);
   }
   50% {
     box-shadow: 0 0 0 8px transparent;
@@ -193,7 +183,7 @@ a:hover {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--ctp-mauve);
+  background: var(--color-accent);
   transition: width 0.3s ease;
 }
 
@@ -203,13 +193,13 @@ a:hover {
 
 /* Focus states for keyboard navigation */
 :focus-visible {
-  outline: 2px solid var(--ctp-mauve);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--ctp-mauve);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -221,8 +211,8 @@ button:focus-visible {
   top: 0;
   left: 0;
   padding: 8px 16px;
-  background: var(--ctp-mauve);
-  color: #11111b;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 500;
   z-index: 100;
   transform: translateY(-100%);

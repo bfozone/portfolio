@@ -3,44 +3,44 @@ import ThemeToggle from "./ThemeToggle.astro";
 import { personal } from "../data/resume";
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-[var(--ctp-base)]/80 backdrop-blur-md border-b border-[var(--ctp-surface1)]">
+<header class="fixed top-0 left-0 right-0 z-50 bg-[var(--gb-bg0)]/80 backdrop-blur-md border-b border-[var(--gb-bg2)]">
   <nav class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
     <a
       href="/"
-      class="font-mono font-semibold text-lg text-[var(--ctp-text)] hover:text-[var(--ctp-mauve)]"
+      class="font-mono font-semibold text-lg text-[var(--gb-fg1)] hover:text-[var(--color-accent)]"
     >
-      bf<span class="text-[var(--ctp-green)]">.</span>
+      bf<span class="text-[var(--gb-green)]">.</span>
     </a>
 
     <div class="flex items-center gap-6">
       <div class="hidden sm:flex items-center gap-6 font-mono text-sm">
         <a
           href="/#about"
-          class="nav-link text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="nav-link text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
         >
           about
         </a>
         <a
           href="/#experience"
-          class="nav-link text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="nav-link text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
         >
           experience
         </a>
         <a
           href="/#projects"
-          class="nav-link text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="nav-link text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
         >
           projects
         </a>
         <a
           href="/#education"
-          class="nav-link text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="nav-link text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
         >
           education
         </a>
         <a
           href="/log/"
-          class="nav-link text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="nav-link text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
         >
           log
         </a>
@@ -51,7 +51,7 @@ import { personal } from "../data/resume";
           href={personal.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
           aria-label="GitHub"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@ import { personal } from "../data/resume";
           href={personal.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
           aria-label="LinkedIn"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ import { personal } from "../data/resume";
         <!-- Mobile menu button -->
         <button
           id="mobile-menu-btn"
-          class="sm:hidden text-[var(--ctp-subtext0)] hover:text-[var(--ctp-mauve)] transition-colors"
+          class="sm:hidden text-[var(--gb-fg3)] hover:text-[var(--color-accent)] transition-colors"
           aria-label="Toggle menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -118,37 +118,37 @@ import { personal } from "../data/resume";
 <!-- Mobile menu overlay - outside header to avoid backdrop-blur inheritance -->
 <div
   id="mobile-menu"
-  class="sm:hidden fixed inset-0 z-40 bg-[var(--ctp-crust)] transform translate-x-full transition-transform duration-300 ease-in-out"
+  class="sm:hidden fixed inset-0 z-40 bg-[var(--gb-bg0-h)] transform translate-x-full transition-transform duration-300 ease-in-out"
   inert
 >
   <nav class="flex flex-col items-center justify-center h-full gap-8 font-mono text-lg">
     <a
       href="/#about"
-      class="mobile-nav-link text-[var(--ctp-text)] hover:text-[var(--ctp-mauve)] transition-colors"
+      class="mobile-nav-link text-[var(--gb-fg1)] hover:text-[var(--color-accent)] transition-colors"
     >
       about
     </a>
     <a
       href="/#experience"
-      class="mobile-nav-link text-[var(--ctp-text)] hover:text-[var(--ctp-mauve)] transition-colors"
+      class="mobile-nav-link text-[var(--gb-fg1)] hover:text-[var(--color-accent)] transition-colors"
     >
       experience
     </a>
     <a
       href="/#projects"
-      class="mobile-nav-link text-[var(--ctp-text)] hover:text-[var(--ctp-mauve)] transition-colors"
+      class="mobile-nav-link text-[var(--gb-fg1)] hover:text-[var(--color-accent)] transition-colors"
     >
       projects
     </a>
     <a
       href="/#education"
-      class="mobile-nav-link text-[var(--ctp-text)] hover:text-[var(--ctp-mauve)] transition-colors"
+      class="mobile-nav-link text-[var(--gb-fg1)] hover:text-[var(--color-accent)] transition-colors"
     >
       education
     </a>
     <a
       href="/log/"
-      class="mobile-nav-link text-[var(--ctp-text)] hover:text-[var(--ctp-mauve)] transition-colors"
+      class="mobile-nav-link text-[var(--gb-fg1)] hover:text-[var(--color-accent)] transition-colors"
     >
       log
     </a>

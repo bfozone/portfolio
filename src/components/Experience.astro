@@ -2,10 +2,10 @@
 import { experience } from "../data/resume";
 ---
 
-<section id="experience" class="py-20 bg-[var(--ctp-mantle)]">
+<section id="experience" class="py-20 bg-[var(--gb-bg0-h)]">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
-      <h2 class="font-mono text-sm text-[var(--ctp-green)] mb-12">
+      <h2 class="font-mono text-sm text-[var(--gb-green)] mb-12">
         &gt; cogitator.experience
       </h2>
     </div>
@@ -13,37 +13,32 @@ import { experience } from "../data/resume";
     <div class="space-y-8">
       {experience.map((job, index) => (
         <div
-          class="fade-in relative pl-8 border-l-2 border-[var(--ctp-surface1)] hover:border-[var(--ctp-mauve)] transition-colors duration-200"
+          class="fade-in relative pl-8 border-l-2 border-[var(--gb-bg2)] hover:border-[var(--color-accent)] transition-colors duration-200"
           style={`transition-delay: ${index * 100}ms`}
         >
-          <div class="timeline-dot absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-[var(--ctp-mauve)] border-4 border-[var(--ctp-mantle)]" />
+          <div class="timeline-dot absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-[var(--color-accent)] border-4 border-[var(--gb-bg0-h)]" />
 
-          <div class="bg-[var(--ctp-base)] border border-[var(--ctp-surface1)] rounded-lg p-6 hover:border-[var(--ctp-mauve)] transition-colors duration-200">
+          <div class="bg-[var(--gb-bg0)] border border-[var(--gb-bg2)] rounded-lg p-6 hover:border-[var(--color-accent)] transition-colors duration-200">
             <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
               <div>
-                <h3 class="text-lg font-semibold text-[var(--ctp-text)]">
+                <h3 class="text-lg font-semibold text-[var(--gb-fg1)]">
                   {job.title}
                 </h3>
-                <p class="text-[var(--ctp-mauve)] font-medium">
+                <p class="text-[var(--color-accent)] font-medium">
                   {job.company}
-                  <span class="text-[var(--ctp-subtext0)]">
-                    {" "}
-                    · {job.location}
-                  </span>
+                  <span class="text-[var(--gb-fg3)]"> · {job.location}</span>
                 </p>
-                <p class="text-sm text-[var(--ctp-subtext0)]">
-                  {job.department}
-                </p>
+                <p class="text-sm text-[var(--gb-fg3)]">{job.department}</p>
               </div>
-              <span class="font-mono text-sm text-[var(--ctp-green)] whitespace-nowrap">
+              <span class="font-mono text-sm text-[var(--gb-green)] whitespace-nowrap">
                 {job.period}
               </span>
             </div>
 
             <ul class="space-y-2">
               {job.highlights.map((highlight) => (
-                <li class="flex gap-3 text-sm text-[var(--ctp-subtext0)] text-justify">
-                  <span class="text-[var(--ctp-teal)] shrink-0 leading-relaxed">
+                <li class="flex gap-3 text-sm text-[var(--gb-fg3)] text-justify">
+                  <span class="text-[var(--gb-aqua)] shrink-0 leading-relaxed">
                     ▹
                   </span>
                   <span class="leading-relaxed">{highlight}</span>

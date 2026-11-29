@@ -1,15 +1,17 @@
 ---
 import { skills } from "../data/resume";
 
+// Gruvbox has seven accents for eight categories, so green repeats, on
+// opposite corners of the two-column grid (first and last on mobile).
 const categoryColors: Record<string, string> = {
-  Risk: "var(--ctp-green)",
-  Quantitative: "var(--ctp-teal)",
-  Languages: "var(--ctp-mauve)",
-  "Frameworks & Libraries": "var(--ctp-pink)",
-  "Data Infrastructure": "var(--ctp-lavender)",
-  Platforms: "var(--ctp-blue)",
-  DevOps: "var(--ctp-peach)",
-  "ML & LLMs": "var(--ctp-yellow)",
+  Risk: "var(--gb-green)",
+  Quantitative: "var(--gb-aqua)",
+  Languages: "var(--gb-purple)",
+  "Frameworks & Libraries": "var(--gb-red)",
+  "Data Infrastructure": "var(--gb-blue)",
+  Platforms: "var(--gb-yellow)",
+  DevOps: "var(--gb-orange)",
+  "ML & LLMs": "var(--gb-green)",
 };
 
 const entries = Object.entries(skills);
@@ -20,7 +22,7 @@ const columns = [entries.slice(0, half), entries.slice(half)];
 <section id="skills" class="py-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
-      <h2 class="font-mono text-sm text-[var(--ctp-green)] mb-12">
+      <h2 class="font-mono text-sm text-[var(--gb-green)] mb-12">
         &gt; cogitator.skills
       </h2>
     </div>
@@ -29,11 +31,11 @@ const columns = [entries.slice(0, half), entries.slice(half)];
       {columns.map((col, colIdx) => (
         <div class="flex flex-col gap-3">
           {col.map(([category, text], innerIdx) => {
-            const color = categoryColors[category] || "var(--ctp-mauve)";
+            const color = categoryColors[category] || "var(--color-accent)";
             const globalIdx = colIdx * half + innerIdx;
             return (
               <div
-                class="fade-in skill-accordion bg-[var(--ctp-mantle)] border border-[var(--ctp-surface1)] rounded-lg overflow-hidden hover:border-[var(--ctp-mauve)] transition-colors duration-200"
+                class="fade-in skill-accordion bg-[var(--gb-bg0-h)] border border-[var(--gb-bg2)] rounded-lg overflow-hidden hover:border-[var(--color-accent)] transition-colors duration-200"
                 style={`transition-delay: ${globalIdx * 100}ms`}
               >
                 <h3>
@@ -67,7 +69,7 @@ const columns = [entries.slice(0, half), entries.slice(half)];
                   inert
                 >
                   <div class="px-6 pb-4">
-                    <p class="text-sm text-[var(--ctp-subtext0)] leading-relaxed text-justify">
+                    <p class="text-sm text-[var(--gb-fg3)] leading-relaxed text-justify">
                       {text}
                     </p>
                   </div>
