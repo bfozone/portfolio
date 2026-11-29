@@ -265,7 +265,18 @@ export const education: Education[] = [
   },
 ];
 
-export const additional = {
+export interface Certification {
+  name: string;
+  status: string;
+  completed?: string;
+  expected?: string;
+  url?: string;
+}
+
+export const additional: {
+  languages: { name: string; level: string }[];
+  certifications: Certification[];
+} = {
   languages: [
     { name: "French", level: "Native" },
     { name: "English", level: "Fluent" },
@@ -274,15 +285,9 @@ export const additional = {
   certifications: [
     {
       name: "Certificate in Quantitative Finance (CQF)",
-      status: "In Progress",
-      expected: "2026",
+      status: "Completed",
+      completed: "November 2026",
       url: "https://www.cqf.com/",
-    },
-    {
-      name: "Advanced Risk & Portfolio Management (ARPM)",
-      status: "In Progress",
-      expected: "2027",
-      url: "https://www.arpm.co/",
     },
   ],
 };

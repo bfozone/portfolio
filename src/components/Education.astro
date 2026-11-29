@@ -58,6 +58,7 @@ import { education, additional } from "../data/resume";
               <p class="font-medium text-[var(--ctp-text)]">{cert.name}</p>
               <p class="text-sm text-[var(--ctp-subtext0)]">
                 {cert.status}
+                {cert.completed && ` · ${cert.completed}`}
                 {cert.expected && ` · Expected ${cert.expected}`}
               </p>
               {cert.url && (
