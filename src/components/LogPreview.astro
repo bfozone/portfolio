@@ -1,16 +1,10 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { formatDate, getSortedLogs } from "../lib/log";
 
 const PREVIEW_LIMIT = 4;
 
-const allLogs = await getCollection("log");
-const recentLogs = allLogs
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, PREVIEW_LIMIT);
-
-function formatDate(date: Date): string {
-  return date.toISOString().split("T")[0];
-}
+const recentLogs = (await getSortedLogs()).slice(0, PREVIEW_LIMIT);
 ---
 
 <section id="log" class="py-20">

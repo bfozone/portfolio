@@ -1,12 +1,9 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getCollection } from "astro:content";
+import { getSortedLogs } from "../lib/log";
 
 export async function GET(context: APIContext) {
-  const logs = await getCollection("log");
-  const sorted = logs.sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-  );
+  const sorted = await getSortedLogs();
 
   return rss({
     title: "Benjamin Fink - Log",

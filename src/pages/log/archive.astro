@@ -2,12 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import FooterMinimal from "../../components/FooterMinimal.astro";
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { formatDate, getSortedLogs } from "../../lib/log";
 
-const allLogs = await getCollection("log");
-const sortedLogs = allLogs.sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const sortedLogs = await getSortedLogs();
 
 // Group by year
 const logsByYear = sortedLogs.reduce(
@@ -23,10 +21,6 @@ const logsByYear = sortedLogs.reduce(
 const years = Object.keys(logsByYear)
   .map(Number)
   .sort((a, b) => b - a);
-
-function formatDate(date: Date): string {
-  return date.toISOString().split("T")[0];
-}
 ---
 
 <Layout

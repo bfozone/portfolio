@@ -2,20 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import FooterMinimal from "../components/FooterMinimal.astro";
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import { formatDate, getSortedLogs } from "../lib/log";
 
 const RECENT_LIMIT = 15;
 
-const allLogs = await getCollection("log");
-const sortedLogs = allLogs.sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const sortedLogs = await getSortedLogs();
 const recentLogs = sortedLogs.slice(0, RECENT_LIMIT);
 const hasMore = sortedLogs.length > RECENT_LIMIT;
-
-function formatDate(date: Date): string {
-  return date.toISOString().split("T")[0];
-}
 ---
 
 <Layout
