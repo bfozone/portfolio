@@ -11,7 +11,7 @@ import { personal } from "../data/resume";
 
       <div class="font-mono text-base sm:text-lg md:text-xl text-green mb-8">
         <span class="text-fg3">&gt;&nbsp;</span>
-        <span id="typed-text"></span>
+        <span id="typed-text" data-text={personal.title}></span>
         <span id="cursor" class="animate-blink">
           _
         </span>
@@ -66,9 +66,11 @@ import { personal } from "../data/resume";
   }
 </style>
 
-<script is:inline define:vars={{ title: personal.title }}>
-  const typedText = document.getElementById("typed-text");
-  const text = title;
+<script>
+  // A bundled script rather than is:inline with define:vars, so Astro's CSP
+  // hashes it; the text comes from the element's data-text attribute.
+  const typedText = document.getElementById("typed-text")!;
+  const text = typedText.dataset.text ?? "";
   let index = 0;
 
   function type() {

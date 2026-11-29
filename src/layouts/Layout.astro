@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import { Font } from "astro:assets";
 import BackToTop from "../components/BackToTop.astro";
 
@@ -10,6 +11,23 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// Theme initialization. It has to stay an inline, blocking script in <head>
+// so the theme is set before first paint, and Astro's CSP doesn't hash
+// is:inline scripts, so register its hash here (computed from the code
+// itself, so it can't go stale).
+const themeScript = `(function () {
+  let theme = "dark";
+  try {
+    theme = localStorage.getItem("theme") || theme;
+  } catch (error) {
+    // Storage can be blocked (e.g., private mode); fall back to default.
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();`;
+Astro.csp?.insertScriptHash(
+  `sha256-${createHash("sha256").update(themeScript).digest("base64")}`,
+);
 ---
 
 <!doctype html>
@@ -18,19 +36,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script is:inline>
-      // Theme initialization - in <head> so it runs before first paint
-      (function () {
-        let theme = "dark";
-        try {
-          theme = localStorage.getItem("theme") || theme;
-        } catch (error) {
-          // Storage can be blocked (e.g., private mode); fall back to default.
-        }
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
-
+    <script is:inline set:html={themeScript} />
     <meta name="description" content={description} />
     <meta name="author" content="Benjamin Fink" />
 

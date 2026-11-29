@@ -33,6 +33,29 @@ export default defineConfig({
       },
     },
   ],
+  // Adds a Content-Security-Policy <meta> to every page that lists a hash of
+  // each inline script and <style> Astro outputs, so nothing else inline can
+  // run. It applies on top of the header in nginx.conf, which has to allow
+  // 'unsafe-inline' because it can't know the hashes. Inline style=""
+  // attributes (the transition delays) stay allowed.
+  security: {
+    csp: {
+      scriptDirective: {
+        resources: ["'self'", "https://analytics.cerberusrisk.io"],
+      },
+      styleDirective: {
+        resources: [
+          { resource: "'self'", kind: "element" },
+          { resource: "'unsafe-inline'", kind: "attribute" },
+        ],
+      },
+    },
+  },
+  // Shiki colors code blocks with inline styles, which the CSP above blocks.
+  // No log entry has code blocks; a future one renders as plain <pre>.
+  markdown: {
+    syntaxHighlight: false,
+  },
   vite: {
     plugins: [tailwindcss()],
   },
