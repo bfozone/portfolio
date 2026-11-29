@@ -145,15 +145,19 @@ body {
   }
 }
 
-/* Link styles */
-a {
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
+/* Default link styles. In the base layer so a link's own text-[...] and
+   transition utilities override them; unlayered, they beat every utility
+   and all links showed in the accent color. */
+@layer base {
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
 
-a:hover {
-  color: var(--color-accent-hover);
+  a:hover {
+    color: var(--color-accent-hover);
+  }
 }
 
 /* Timeline dot pulse animation */
