@@ -108,13 +108,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
     <!-- Analytics -->
     {
-      // Production builds only, so local dev visits aren't counted.
+      // Production builds only, so local dev visits aren't counted; and
+      // data-domains makes Umami ignore the build when it is served from any
+      // other host (astro preview, a local Docker run).
       import.meta.env.PROD && (
         <script
           is:inline
           defer
           src="https://analytics.cerberusrisk.io/script.js"
           data-website-id="89e18473-86da-42a3-80a4-0c58c769cc02"
+          data-domains={Astro.site?.hostname}
         />
       )
     }
