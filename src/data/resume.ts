@@ -12,14 +12,14 @@ export const about = [
 ];
 
 export const skills: Record<string, string> = {
-  Risk: `Measured it, monitored it, built the frameworks around it. Daily identification, escalation, and reporting across funds, insurance portfolios, and mandates. Most of the work is making sure nothing is invisible. The tail risk is always in the process, not the portfolio.`,
-  Quantitative: `Pricing, decomposition, simulation, stress testing, backtesting. Time series modeling, attribution, numerical methods. VaR is the output. The interesting part is what goes into it. Everything is normally distributed until it isn't.`,
-  Languages: `Several, across different paradigms. The right one depends on the problem. The wrong one teaches you something anyway. Neovim doesn't configure itself though.`,
-  "Frameworks & Libraries": `Web frameworks for dashboards and APIs. Orchestration tools for pipelines. Visualization libraries for the charts nobody reads until something breaks. The frameworks change every few years. The problems they solve don't. The litany of deployment stays the same.`,
-  "Data Infrastructure": `Relational databases at the core. Analytical query engines and columnar storage for the heavy lifting. Object storage when files need a home. ETL pipelines connecting everything that wasn't designed to talk to each other. Most of data engineering is convincing systems to cooperate.`,
-  Platforms: `Portfolio management systems, risk analytics engines, ESG data providers. The vendor ecosystem that every risk function depends on and nobody fully trusts. The real skill is knowing what each one actually does well and building around the rest.`,
-  DevOps: `Containers, orchestration, CI/CD, cloud, monitoring. The infrastructure that keeps the machine spirits running. Deployment is a ritual. Observability is a prayer.`,
-  "ML & LLMs": `RAG over a vector database for markdown and LaTeX docs, MCP for datalake retrieval, agent loops for what used to be desk research. In daily use for risk work. The pitch deck says AI, the code says LLM. Most of the work is knowing where the model shouldn't be trusted. Hallucination is the base rate, not the tail.`,
+  Risk: `Daily identification, escalation, and reporting across funds, insurance portfolios, and mandates, plus building the frameworks behind it. Most of the work is making sure nothing stays invisible.`,
+  Quantitative: `Pricing, decomposition, simulation, stress testing, and backtesting. Time series modeling, attribution, and numerical methods. VaR is the output, but most of the work is in what goes into it.`,
+  Languages: `Several, across different paradigms. I pick the one that fits the problem. Neovim doesn't configure itself though.`,
+  "Frameworks & Libraries": `Web frameworks for dashboards and APIs, orchestration tools for pipelines, and visualization libraries for charts. The names change every few years.`,
+  "Data Infrastructure": `Relational databases at the core, analytical query engines and columnar storage for the heavy lifting, object storage for files, and ETL pipelines connecting systems that weren't designed to talk to each other.`,
+  Platforms: `Portfolio management systems, risk analytics engines, and ESG data providers. The vendor tools every risk function depends on. Each does some things well, so I build around the rest.`,
+  DevOps: `Containers, orchestration, CI/CD, cloud, and monitoring. The infrastructure that keeps the machine spirits running.`,
+  "ML & LLMs": `RAG over a vector database for Markdown and LaTeX docs, MCP for data lake retrieval, agent loops for what used to be desk research. I use it daily for risk work, and a lot of the effort goes into knowing where the model shouldn't be trusted.`,
 };
 
 export interface Experience {
@@ -37,7 +37,7 @@ export const experience: Experience[] = [
     company: "Basler Kantonalbank (BLKB)",
     location: "Liestal",
     department: "Operations",
-    period: "August 2026 - Present",
+    period: "August 2026 – Present",
     highlights: [
       "Lead investment performance, investment risk, and investment guidelines across funds and mandates",
       "Build investment risk framework and the analytics stack behind it while enhancing existing processes",
@@ -49,7 +49,7 @@ export const experience: Experience[] = [
     company: "Baloise Asset Management",
     location: "Basel",
     department: "Risk Management",
-    period: "May 2023 - July 2026",
+    period: "May 2023 – July 2026",
     highlights: [
       "Initiated and led creation of unified risk infrastructure and comprehensive investment risk framework for traditional assets across funds, insurance funds, and mandates",
       "Developed production-grade risk analytics platform (BAM ONE) transforming manual processes into automated dashboards, integrating data vendors",
@@ -66,15 +66,15 @@ export const experience: Experience[] = [
     company: "UBS Fund Management AG",
     location: "Basel",
     department: "ManCo Products",
-    period: "March 2019 - April 2023",
+    period: "March 2019 – April 2023",
     highlights: [
       "Steered investment risk framework under regulatory requirements for UBS and White Labelling funds",
       "Led software development of proprietary risk analytics and reporting solutions (web applications and tools)",
       "Investigated VaR figures and large overnight changes, conducted stress testing and backtesting, evaluated economic exposures",
-      "Monitored fund's asset/liability liquidity risk and credit risks in securities lending and OTC transactions",
+      "Monitored funds' asset/liability liquidity risk and credit risks in securities lending and OTC transactions",
       "Performed pre-launch fund risk assessments and escalated exceptions to portfolio managers and relevant governing bodies",
       "Produced periodic investment risk reports for Executive Committee and Board of Directors",
-      "Deputized Investment Risk team lead and served as single point of contact for robotics and data science projects",
+      "Deputized for the Investment Risk team lead and served as single point of contact for robotics and data science projects",
     ],
   },
   {
@@ -82,7 +82,7 @@ export const experience: Experience[] = [
     company: "Bank Julius Baer",
     location: "Zürich",
     department: "Performance Controlling & Risk Analytics",
-    period: "January 2018 - February 2019",
+    period: "January 2018 – February 2019",
     highlights: [
       "Ensured GIPS compliance and handled performance measurement topics from all Bank areas and locations",
       "Monitored and reviewed performance development of client accounts and identified performance outliers",
@@ -96,10 +96,10 @@ export const experience: Experience[] = [
     company: "Bank Julius Baer",
     location: "Zürich",
     department: "Risk Analytics",
-    period: "June 2017 - November 2017",
+    period: "June 2017 – November 2017",
     highlights: [
-      "Fundamental Review of the Trading Book (FRTB) implementation - analyzed capital impact and evaluated vendor solutions for exotic derivatives",
-      "Led weekly investment controlling for actively managed certificates (AMC), including trader interaction and trade approvals",
+      "Fundamental Review of the Trading Book (FRTB) implementation: analyzed capital impact and evaluated vendor solutions for exotic derivatives",
+      "Led weekly investment controlling for actively managed certificates (AMCs), including trader interaction and trade approvals",
       "Participated in value at risk production and daily data checks",
       "Additionally supported IRRBB initiative with deposit volume forecasting model",
     ],
@@ -109,7 +109,7 @@ export const experience: Experience[] = [
     company: "Société Générale Private Banking",
     location: "Monaco",
     department: "Credit Methodology Lombard",
-    period: "January 2013 - August 2016",
+    period: "January 2013 – August 2016",
     highlights: [
       "Designed credit risk framework for securities-backed lending in private banking",
       "Evaluated lending values and margin requirements across equity, fixed income, and structured products",
@@ -143,13 +143,13 @@ export const projects: Project[] = [
     name: "BAM ONE",
     subtitle: "Enterprise Risk Analytics Platform",
     company: "Baloise Asset Management",
-    period: "2023-2026",
+    period: "2023 – 2026",
     description: [
       "Initiated and led development from concept to production, creating unified risk infrastructure that transformed manual processes into central analytics hub",
       "Built cloud-native ecosystem: Python/Dash, Mage AI orchestration, MinIO data lake, PostgreSQL, Trino with Iceberg tables, integrated with SimCorp/Bloomberg/MSCI; full DevOps ownership (OpenShift, Jenkins/ArgoCD, Prometheus/Grafana)",
     ],
     impact:
-      "FINMA praised as exemplary implementation; enabled shift from monthly to daily risk monitoring across all risk dimensions",
+      "Praised by FINMA as an exemplary implementation; enabled shift from monthly to daily risk monitoring across all risk dimensions",
     techStack: [
       "Python",
       "Dash",
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     name: "Risk Cockpit",
     subtitle: "Investment Risk Monitoring Platform",
     company: "UBS Fund Management",
-    period: "2019-2023",
+    period: "2019 – 2023",
     description: [
       "Led development as sole technical owner and lead software developer, modernizing from local R Shiny instances to centralized web application",
       "Built complete data ecosystem: automated pipelines from multiple sources, SQLite backend, threshold monitoring with alerting; extended with Python while maintaining R core",
@@ -229,7 +229,7 @@ export const personalProjects: PersonalProject[] = [
     name: "CerberusRisk",
     subtitle: "Portfolio Risk Analytics Platform",
     description:
-      "Demo application showcasing institutional-grade risk analytics - VaR, CVaR, Monte Carlo simulations, stress testing, and GIPS-compliant reporting",
+      "Demo application for portfolio risk analytics: VaR, CVaR, Monte Carlo simulations, stress testing, and GIPS-compliant reporting.",
     techStack: ["Dash", "FastAPI", "PostgreSQL", "Docker", "Plotly"],
     github: "https://github.com/bfozone/cerberusrisk",
     demo: "https://app.cerberusrisk.io/",
@@ -251,7 +251,7 @@ export const education: Education[] = [
     field: "Research Track Quantitative Finance",
     school: "Université Paris-Dauphine, PSL Research University",
     location: "Paris",
-    period: "2016 - 2017",
+    period: "2016 – 2017",
     thesis:
       "Agricultural Derivative Markets Integration: A Graph Theory Analysis",
   },
@@ -260,7 +260,7 @@ export const education: Education[] = [
     field: "Banking and Financial Markets",
     school: "EDHEC Business School",
     location: "Nice",
-    period: "2009 - 2013",
+    period: "2009 – 2013",
     thesis: "Credit Risk Calculation and Management",
   },
 ];

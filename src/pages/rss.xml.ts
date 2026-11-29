@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: "Benjamin Fink - Log",
-    description: "Dev log - thoughts, learnings, and things I'm working on.",
+    description: "Dev log: thoughts, learnings, and things I'm working on.",
     site: context.site!,
     // The default appends "/" after the #fragment, which breaks the anchor.
     trailingSlash: false,
