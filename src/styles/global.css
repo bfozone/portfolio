@@ -9,6 +9,10 @@
    upstream palette; each mode gives them its own values, so components use
    one name in both themes. bg0-h/bg0-s are the hard/soft backgrounds. */
 :root {
+  /* Tells the browser which theme is showing, so its own UI (scrollbars
+     where unstyled, form controls) matches. Default dark, like the site. */
+  color-scheme: dark;
+
   /* Gruvbox dark: bg0 #282828, accents are the "bright" set */
   --gb-bg0-h: #1d2021;
   --gb-bg0: #282828;
@@ -34,6 +38,8 @@
 
 /* Gruvbox light: bg0 #fbf1c7, accents are the "faded" set */
 [data-theme="light"] {
+  color-scheme: light;
+
   --gb-bg0-h: #f9f5d7;
   --gb-bg0: #fbf1c7;
   --gb-bg0-s: #f2e5bc;
@@ -138,6 +144,16 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gb-bg4);
+}
+
+/* Firefox has no ::-webkit-scrollbar and uses the standard properties
+   instead. Chrome would switch to them too and drop the rounded 8px thumb
+   above, so they only apply where ::-webkit-scrollbar is unsupported. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--gb-bg3) var(--gb-bg0-h);
+    scrollbar-width: thin;
+  }
 }
 
 /* Selection */
