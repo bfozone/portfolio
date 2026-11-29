@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-mono: "Hack Nerd Font", "Hack", ui-monospace, monospace;
+  /* Hack Nerd Font and its fallbacks, from the Fonts API (astro.config.mjs) */
+  --font-mono: var(--font-hack);
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
 
