@@ -10,7 +10,7 @@ const sortedLogs = await getSortedLogs();
 // Group by year
 const logsByYear = sortedLogs.reduce(
   (acc, entry) => {
-    const year = entry.data.date.getFullYear();
+    const year = entry.data.date.getUTCFullYear();
     if (!acc[year]) acc[year] = [];
     acc[year].push(entry);
     return acc;
