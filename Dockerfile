@@ -1,7 +1,7 @@
 # Build stage: Astro runs on Node (matching .nvmrc and CI); Bun is only the
 # package manager and script runner. Versions are pinned so builds are repeatable.
-FROM node:24.22.1-alpine AS build
-COPY --from=oven/bun:1.4.4-alpine /usr/local/bin/bun /usr/local/bin/bun
+FROM node:26.13.1-alpine AS build
+COPY --from=oven/bun:1.4.5-alpine /usr/local/bin/bun /usr/local/bin/bun
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY . .
 RUN bun run build
 
 # Production stage
-FROM nginx:1.31.8-alpine
+FROM nginx:1.31.10-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
