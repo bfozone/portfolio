@@ -205,7 +205,8 @@ button:focus-visible {
 }
 
 /* Skip link for accessibility. Shifted up by its own height rather than a
-   fixed offset, so no sliver shows whatever its font and padding. */
+   fixed offset, so no sliver shows whatever its font and padding; the extra
+   2px covers pixel snapping of the fractional height at 1x pixel density. */
 .skip-link {
   position: absolute;
   top: 0;
@@ -215,7 +216,7 @@ button:focus-visible {
   color: var(--color-on-accent);
   font-weight: 500;
   z-index: 100;
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - 2px));
   transition: transform 0.3s;
 }
 
