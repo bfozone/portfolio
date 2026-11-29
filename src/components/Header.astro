@@ -118,7 +118,7 @@ import { personal } from "../data/resume";
 <!-- Mobile menu overlay - outside header to avoid backdrop-blur inheritance -->
 <div
   id="mobile-menu"
-  class="sm:hidden fixed inset-0 top-[65px] z-40 bg-[var(--ctp-crust)] transform translate-x-full transition-transform duration-300 ease-in-out"
+  class="sm:hidden fixed inset-0 z-40 bg-[var(--ctp-crust)] transform translate-x-full transition-transform duration-300 ease-in-out"
   inert
 >
   <nav class="flex flex-col items-center justify-center h-full gap-8 font-mono text-lg">
@@ -156,6 +156,7 @@ import { personal } from "../data/resume";
 </div>
 
 <script>
+  const header = document.querySelector("header");
   const menuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
   const hamburgerIcon = menuBtn?.querySelector(".hamburger-icon");
@@ -166,6 +167,11 @@ import { personal } from "../data/resume";
   let lastFocusedElement: HTMLElement | null = null;
 
   function openMenu() {
+    // Start right under the header, measured rather than hard-coded so it
+    // stays correct whatever the header's contents, font, or zoom level.
+    if (header && mobileMenu) {
+      mobileMenu.style.top = `${header.getBoundingClientRect().bottom}px`;
+    }
     mobileMenu?.classList.remove("translate-x-full");
     mobileMenu?.classList.add("translate-x-0");
     hamburgerIcon?.classList.add("hidden");
