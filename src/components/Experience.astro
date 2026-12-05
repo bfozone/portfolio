@@ -14,51 +14,49 @@ import { experience } from "../data/resume";
     </div>
 
     <div class="space-y-8">
-      {
-        experience.map((job, index) => (
+      {experience.map((job, index) => (
+        <div
+          class="fade-in relative pl-5 sm:pl-8 border-l-2 border-bg2 hover:border-accent transition-colors duration-200"
+          style={`--fade-delay: ${Math.min(index, 4) * 100}ms`}
+        >
           <div
-            class="fade-in relative pl-5 sm:pl-8 border-l-2 border-bg2 hover:border-accent transition-colors duration-200"
-            style={`--fade-delay: ${Math.min(index, 4) * 100}ms`}
-          >
-            <div
-              class:list={[
-                "absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-accent border-4 border-bg0-h",
-                job.period.includes("Present") && "timeline-dot",
-              ]}
-            />
+            class:list={[
+              "absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-accent border-4 border-bg0-h",
+              job.period.includes("Present") && "timeline-dot",
+            ]}
+          />
 
-            <div class="bg-bg0 border border-bg2 rounded-lg p-4 sm:p-6 hover:border-accent transition-colors duration-200">
-              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-                <div>
-                  <h3 class="text-lg font-semibold text-fg1">{job.title}</h3>
-                  <p class="text-fg2 font-medium">
-                    {job.company}
-                    <span class="text-fg3"> · {job.location}</span>
-                  </p>
-                  <p class="text-sm text-fg3">{job.department}</p>
-                </div>
-                <span class="font-mono text-sm text-green whitespace-nowrap">
-                  {job.period}
-                </span>
+          <div class="bg-bg0 border border-bg2 rounded-lg p-4 sm:p-6 hover:border-accent transition-colors duration-200">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-semibold text-fg1">{job.title}</h3>
+                <p class="text-fg2 font-medium">
+                  {job.company}
+                  <span class="text-fg3"> · {job.location}</span>
+                </p>
+                <p class="text-sm text-fg3">{job.department}</p>
               </div>
-
-              <ul class="space-y-2">
-                {job.highlights.map((highlight) => (
-                  <li class="flex gap-3 text-sm text-fg3 sm:text-justify sm:hyphens-auto">
-                    <span
-                      class="text-aqua shrink-0 leading-relaxed"
-                      aria-hidden="true"
-                    >
-                      ▹
-                    </span>
-                    <span class="leading-relaxed">{highlight}</span>
-                  </li>
-                ))}
-              </ul>
+              <span class="font-mono text-sm text-green whitespace-nowrap">
+                {job.period}
+              </span>
             </div>
+
+            <ul class="space-y-2">
+              {job.highlights.map((highlight) => (
+                <li class="flex gap-3 text-sm text-fg3 sm:text-justify sm:hyphens-auto">
+                  <span
+                    class="text-aqua shrink-0 leading-relaxed"
+                    aria-hidden="true"
+                  >
+                    ▹
+                  </span>
+                  <span class="leading-relaxed">{highlight}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </div>
 </section>
