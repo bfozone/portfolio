@@ -5,11 +5,12 @@
 <button
   id="theme-toggle"
   class="p-2 rounded-lg bg-bg0-h hover:bg-bg1 border border-bg2 transition-colors duration-200"
-  aria-label="Toggle theme"
+  aria-label="Switch to light theme"
 >
   <svg
+    aria-hidden="true"
     id="sun-icon"
-    class="w-5 h-5 hidden"
+    class="w-5 h-5"
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -22,6 +23,7 @@
     ></path>
   </svg>
   <svg
+    aria-hidden="true"
     id="moon-icon"
     class="w-5 h-5"
     fill="none"
@@ -37,24 +39,39 @@
   </svg>
 </button>
 
+<style>
+  /* The icon shows the theme a click switches to: the sun in dark, the moon
+     in light. Driven by data-theme, which is set before first paint, so the
+     right icon shows at once. */
+  #moon-icon {
+    display: none;
+  }
+
+  :global([data-theme="light"]) #sun-icon {
+    display: none;
+  }
+
+  :global([data-theme="light"]) #moon-icon {
+    display: block;
+  }
+</style>
+
 <script>
   function initThemeToggle() {
     const toggle = document.getElementById("theme-toggle");
-    const sunIcon = document.getElementById("sun-icon");
-    const moonIcon = document.getElementById("moon-icon");
 
-    function updateIcons() {
+    // Name the action, and keep the browser's theme-color on the page
+    // background (bg0 of each theme, as in the head script in Layout.astro).
+    function updateState() {
       const theme = document.documentElement.getAttribute("data-theme");
-      if (theme === "light") {
-        sunIcon?.classList.add("hidden");
-        moonIcon?.classList.remove("hidden");
-      } else {
-        moonIcon?.classList.add("hidden");
-        sunIcon?.classList.remove("hidden");
-      }
+      const next = theme === "light" ? "dark" : "light";
+      toggle?.setAttribute("aria-label", `Switch to ${next} theme`);
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", theme === "light" ? "#fbf1c7" : "#282828");
     }
 
-    updateIcons();
+    updateState();
 
     if (!toggle || toggle.dataset.bound === "true") {
       return;
@@ -70,7 +87,7 @@
       } catch (error) {
         // Ignore storage errors (e.g., private mode).
       }
-      updateIcons();
+      updateState();
     });
   }
 

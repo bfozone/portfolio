@@ -32,35 +32,31 @@ const years = Object.keys(logsByYear)
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="fade-in">
         <h1 class="font-mono text-sm text-green mb-8">
-          &gt; log.archive --all ({sortedLogs.length} entries)
+          <span aria-hidden="true">&gt;&nbsp;</span>log.archive --all ({
+            sortedLogs.length
+          } entries)
         </h1>
       </div>
 
       {
-        years.map((year, yearIndex) => (
+        years.map((year) => (
           <section class="mb-12">
-            <h2
-              class="fade-in font-mono text-lg text-accent mb-6"
-              style={`transition-delay: ${yearIndex * 100}ms`}
-            >
-              {year}
-            </h2>
+            <h2 class="fade-in font-mono text-lg text-accent mb-6">{year}</h2>
             <div class="space-y-6">
               {logsByYear[year].map(async (entry, index) => {
                 const { Content } = await render(entry);
                 return (
                   <article
                     id={entry.id}
-                    class="fade-in scroll-mt-20 border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
-                    style={`transition-delay: ${yearIndex * 100 + index * 50}ms`}
+                    class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
+                    style={`--fade-delay: ${Math.min(index, 4) * 50}ms`}
                   >
                     <div class="flex items-center gap-3 mb-2">
-                      <time
-                        datetime={entry.data.date.toISOString()}
-                        class="font-mono text-sm text-accent"
-                      >
-                        {formatDate(entry.data.date)}
-                      </time>
+                      <a href={`#${entry.id}`} class="font-mono text-sm">
+                        <time datetime={entry.data.date.toISOString()}>
+                          {formatDate(entry.data.date)}
+                        </time>
+                      </a>
                       {entry.data.tags && (
                         <div class="flex gap-2">
                           {entry.data.tags.map((tag: string) => (
@@ -87,7 +83,7 @@ const years = Object.keys(logsByYear)
           href="/log/"
           class="font-mono text-sm text-fg3 hover:text-accent transition-colors"
         >
-          &lt;- back to recent
+          <span aria-hidden="true">&lt;-&nbsp;</span>back to recent
         </a>
       </div>
     </div>

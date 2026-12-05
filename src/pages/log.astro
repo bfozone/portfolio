@@ -21,7 +21,9 @@ const hasMore = sortedLogs.length > RECENT_LIMIT;
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="fade-in">
         <h1 class="font-mono text-sm text-green mb-8">
-          &gt; log.recent --limit {RECENT_LIMIT}
+          <span aria-hidden="true">&gt;&nbsp;</span>log.recent --limit {
+            RECENT_LIMIT
+          }
         </h1>
       </div>
 
@@ -32,15 +34,17 @@ const hasMore = sortedLogs.length > RECENT_LIMIT;
             return (
               <article
                 class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
-                style={`transition-delay: ${index * 50}ms`}
+                style={`--fade-delay: ${Math.min(index, 4) * 50}ms`}
               >
                 <div class="flex items-center gap-3 mb-2">
-                  <time
-                    datetime={entry.data.date.toISOString()}
-                    class="font-mono text-sm text-accent"
+                  <a
+                    href={`/log/archive/#${entry.id}`}
+                    class="font-mono text-sm"
                   >
-                    {formatDate(entry.data.date)}
-                  </time>
+                    <time datetime={entry.data.date.toISOString()}>
+                      {formatDate(entry.data.date)}
+                    </time>
+                  </a>
                   {entry.data.tags && (
                     <div class="flex gap-2">
                       {entry.data.tags.map((tag: string) => (
@@ -67,7 +71,8 @@ const hasMore = sortedLogs.length > RECENT_LIMIT;
               href="/log/archive/"
               class="font-mono text-sm text-fg3 hover:text-accent transition-colors"
             >
-              &gt; view full log ({sortedLogs.length} entries)
+              <span aria-hidden="true">&gt;&nbsp;</span>view full log (
+              {sortedLogs.length} entries)
             </a>
           </div>
         )
@@ -78,7 +83,7 @@ const hasMore = sortedLogs.length > RECENT_LIMIT;
           href="/"
           class="font-mono text-sm text-fg3 hover:text-accent transition-colors"
         >
-          &lt;- back
+          <span aria-hidden="true">&lt;-&nbsp;</span>back
         </a>
       </div>
     </div>

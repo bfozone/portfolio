@@ -37,7 +37,10 @@
   --gb-orange: #fe8019;
 }
 
-/* Gruvbox light: bg0 #fbf1c7, accents are the "faded" set */
+/* Gruvbox light: bg0 #fbf1c7, accents are the "faded" set. Three of them
+   are darkened slightly from upstream (green #79740e, yellow #b57614, aqua
+   #427b58), the least that reaches 4.5:1 on bg0 and bg0-h, because they
+   carry small text: section headings, chips, the Platforms skill label. */
 [data-theme="light"] {
   color-scheme: light;
 
@@ -55,11 +58,11 @@
   --gb-fg4: #7c6f64;
   --gb-gray: #928374;
   --gb-red: #9d0006;
-  --gb-green: #79740e;
-  --gb-yellow: #b57614;
+  --gb-green: #736f10;
+  --gb-yellow: #926219;
   --gb-blue: #076678;
   --gb-purple: #8f3f71;
-  --gb-aqua: #427b58;
+  --gb-aqua: #417756;
   --gb-orange: #af3a03;
 
   /* Hover moves away from the background: darker in light mode (faded
@@ -108,15 +111,11 @@
   --color-on-accent: var(--gb-bg0);
 }
 
-/* Base styles */
+/* Base styles. scroll-padding-top keeps anchor targets clear of the fixed
+   header; it is the only offset, so don't add scroll-margin on top of it. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-}
-
-/* Scroll offset for fixed header */
-section[id] {
-  scroll-margin-top: 80px;
 }
 
 body {
@@ -163,18 +162,24 @@ body {
   color: var(--color-on-accent);
 }
 
-/* Animation utilities */
+/* Fade-in on scroll. Content is visible by default; it only starts hidden
+   once the head script has added the js class, so the page still reads
+   without JavaScript. A deep-linked entry (:target) shows at once.
+   The transition also lists the colors, because this unlayered rule beats
+   Tailwind's transition-colors utility on the same element; the stagger
+   (--fade-delay, set inline) applies to the fade only, not to hover. */
 .fade-in {
-  opacity: 0;
-  transform: translateY(20px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.6s ease var(--fade-delay, 0ms),
+    transform 0.6s ease var(--fade-delay, 0ms),
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+.js .fade-in:not(.visible, :target) {
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 /* !important so this also beats the component-scoped animations (Hero cursor) */
@@ -188,7 +193,7 @@ body {
     animation: none !important;
     transition: none !important;
   }
-  .fade-in {
+  .js .fade-in:not(.visible, :target) {
     opacity: 1;
     transform: none;
   }
@@ -206,6 +211,19 @@ body {
 
   a:hover {
     color: var(--color-accent-hover);
+  }
+
+  /* Headings wrap into even lines instead of leaving one word behind;
+     prose avoids a lone last word. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
   }
 }
 
@@ -244,6 +262,16 @@ body {
   width: 100%;
 }
 
+/* The current page (the log) keeps its link orange and underlined. */
+.nav-link[aria-current="page"],
+.mobile-nav-link[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.nav-link[aria-current="page"]::after {
+  width: 100%;
+}
+
 /* Focus states for keyboard navigation */
 :focus-visible {
   outline: 2px solid var(--color-accent);
@@ -275,4 +303,76 @@ button:focus-visible {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+/* Print and Save as PDF: the light palette on paper (backgrounds are
+   dropped when printing, so dark-theme text would be pale on white), no
+   site chrome, and everything expanded. The values mirror the light theme
+   above; keep them in step. */
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+    --gb-bg0-h: #f9f5d7;
+    --gb-bg0: #fbf1c7;
+    --gb-bg0-s: #f2e5bc;
+    --gb-bg1: #ebdbb2;
+    --gb-bg2: #d5c4a1;
+    --gb-bg3: #bdae93;
+    --gb-bg4: #a89984;
+    --gb-fg0: #282828;
+    --gb-fg1: #3c3836;
+    --gb-fg2: #504945;
+    --gb-fg3: #665c54;
+    --gb-fg4: #7c6f64;
+    --gb-gray: #928374;
+    --gb-red: #9d0006;
+    --gb-green: #736f10;
+    --gb-yellow: #926219;
+    --gb-blue: #076678;
+    --gb-purple: #8f3f71;
+    --gb-aqua: #417756;
+    --gb-orange: #af3a03;
+  }
+
+  header,
+  #mobile-menu,
+  #back-to-top,
+  .skip-link,
+  .skill-chevron,
+  [role="tablist"] {
+    display: none !important;
+  }
+
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .skill-content {
+    max-height: none !important;
+  }
+
+  .projects-content.hidden {
+    display: block !important;
+    margin-top: 1.5rem;
+  }
+
+  article,
+  li,
+  .group,
+  .skill-accordion {
+    break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+
+  /* Browsers drop backgrounds when printing, which would leave the
+     primary button's light text on white paper. */
+  .bg-accent {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

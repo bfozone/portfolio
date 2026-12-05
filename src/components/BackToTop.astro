@@ -1,13 +1,20 @@
 ---
-
+// Flat like the theme toggle (DESIGN.md: no shadows, 8px corners): an
+// orange arrow on a bordered bg0-h square, the border orange on hover.
 ---
 
 <button
   id="back-to-top"
-  class="fixed bottom-6 right-6 z-40 p-3 bg-accent hover:bg-accent-hover text-on-accent rounded-full shadow-lg opacity-0 invisible translate-y-4 transition-all duration-300"
+  class="fixed bottom-6 right-6 z-40 p-3 bg-bg0-h border border-bg2 hover:border-accent text-accent rounded-lg opacity-0 invisible translate-y-4 transition-all duration-300"
   aria-label="Back to top"
 >
-  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <svg
+    aria-hidden="true"
+    class="w-5 h-5"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
     <path
       stroke-linecap="round"
       stroke-linejoin="round"

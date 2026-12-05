@@ -22,7 +22,9 @@ const columns = [entries.slice(0, half), entries.slice(half)];
 <section id="skills" class="py-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
-      <h2 class="font-mono text-sm text-green mb-12">&gt; cogitator.skills</h2>
+      <h2 class="font-mono text-sm text-green mb-12">
+        <span aria-hidden="true">&gt;&nbsp;</span>cogitator.skills
+      </h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
@@ -35,13 +37,13 @@ const columns = [entries.slice(0, half), entries.slice(half)];
               return (
                 <div
                   class="fade-in skill-accordion bg-bg0-h border border-bg2 rounded-lg overflow-hidden hover:border-accent transition-colors duration-200"
-                  style={`transition-delay: ${globalIdx * 100}ms`}
+                  style={`--fade-delay: ${Math.min(globalIdx, 4) * 100}ms`}
                 >
                   <h3>
                     <button
                       class="skill-toggle w-full flex items-center justify-between px-6 py-4 cursor-pointer"
                       type="button"
-                      aria-expanded="false"
+                      aria-expanded="true"
                       aria-controls={`skill-content-${globalIdx}`}
                     >
                       <span
@@ -50,6 +52,7 @@ const columns = [entries.slice(0, half), entries.slice(half)];
                         {category}
                       </span>
                       <svg
+                        aria-hidden="true"
                         class:list={[
                           "skill-chevron w-4 h-4 transition-transform duration-200",
                           color,
@@ -63,13 +66,9 @@ const columns = [entries.slice(0, half), entries.slice(half)];
                       </svg>
                     </button>
                   </h3>
-                  <div
-                    id={`skill-content-${globalIdx}`}
-                    class="skill-content"
-                    inert
-                  >
+                  <div id={`skill-content-${globalIdx}`} class="skill-content">
                     <div class="px-6 pb-4">
-                      <p class="text-sm text-fg3 leading-relaxed sm:text-justify">
+                      <p class="text-sm text-fg3 leading-relaxed sm:text-justify sm:hyphens-auto">
                         {text}
                       </p>
                     </div>
@@ -85,32 +84,78 @@ const columns = [entries.slice(0, half), entries.slice(half)];
 </section>
 
 <style>
-  .skill-content {
+  /* The HTML ships every panel open, so the skills read without JavaScript;
+     the panels only collapse when the script will be there to open them. */
+  :global(.js) .skill-content {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.2s ease;
   }
 
+  :global(html:not(.js)) .skill-chevron {
+    display: none;
+  }
+
   .skill-accordion.open .skill-chevron {
     transform: rotate(180deg);
+  }
+
+  /* The card clips its content (overflow-hidden), which would also clip the
+     toggle's focus ring, so draw the ring around the whole card instead. */
+  .skill-accordion:has(.skill-toggle:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .skill-toggle:focus-visible {
+    outline: none;
   }
 </style>
 
 <script>
-  document.querySelectorAll(".skill-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const accordion = btn.closest(".skill-accordion");
-      if (!accordion) return;
-      const content = accordion.querySelector(
-        ".skill-content",
-      ) as HTMLElement | null;
-      if (!content) return;
+  const reducedMotion = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  document.querySelectorAll(".skill-toggle").forEach((btn) => {
+    const accordion = btn.closest(".skill-accordion");
+    const content = accordion?.querySelector(
+      ".skill-content",
+    ) as HTMLElement | null;
+    if (!accordion || !content) return;
+
+    // Start closed. max-height:0 only hides visually; inert also hides the
+    // text from screen readers and the Tab order.
+    btn.setAttribute("aria-expanded", "false");
+    content.inert = true;
+
+    // Once a panel has opened, drop the fixed height, so its text never
+    // clips after a resize, a rotation, or a larger text size.
+    function releaseHeight(event: TransitionEvent) {
+      if (event.target !== content || event.propertyName !== "max-height") {
+        return;
+      }
+      content!.removeEventListener("transitionend", releaseHeight);
+      if (accordion!.classList.contains("open")) {
+        content!.style.maxHeight = "none";
+      }
+    }
+
+    btn.addEventListener("click", () => {
       const open = accordion.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
-      // max-height:0 only hides visually; inert also hides it from screen readers.
       content.inert = !open;
-      content.style.maxHeight = open ? content.scrollHeight + "px" : "";
+      // Animate from the panel's current height in both directions.
+      content.style.maxHeight = content.scrollHeight + "px";
+      if (open) {
+        if (reducedMotion()) {
+          content.style.maxHeight = "none";
+        } else {
+          content.addEventListener("transitionend", releaseHeight);
+        }
+      } else {
+        void content.offsetHeight; // apply the start height before closing
+        content.style.maxHeight = "";
+      }
     });
   });
 </script>
