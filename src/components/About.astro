@@ -8,11 +8,13 @@ import { about } from "../data/resume";
       <h2 class="font-mono text-sm text-green mb-8">&gt; cogitator.about</h2>
 
       <div class="max-w-3xl space-y-6">
-        {about.map((paragraph) => (
-          <p class="text-lg text-fg3 leading-relaxed sm:text-justify">
-            {paragraph}
-          </p>
-        ))}
+        {
+          about.map((paragraph) => (
+            <p class="text-lg text-fg3 leading-relaxed sm:text-justify">
+              {paragraph}
+            </p>
+          ))
+        }
       </div>
     </div>
   </div>

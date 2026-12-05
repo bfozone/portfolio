@@ -14,27 +14,29 @@ const recentLogs = (await getSortedLogs()).slice(0, PREVIEW_LIMIT);
     </div>
 
     <div class="space-y-4 max-w-3xl">
-      {recentLogs.map(async (entry, index) => {
-        const { Content } = await render(entry);
-        return (
-          <article
-            class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
-            style={`transition-delay: ${index * 50}ms`}
-          >
-            <div class="flex items-start gap-3">
-              <time
-                datetime={entry.data.date.toISOString()}
-                class="font-mono text-sm text-accent shrink-0"
-              >
-                {formatDate(entry.data.date)}
-              </time>
-              <div class="text-fg3 text-sm leading-relaxed line-clamp-2">
-                <Content />
+      {
+        recentLogs.map(async (entry, index) => {
+          const { Content } = await render(entry);
+          return (
+            <article
+              class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
+              style={`transition-delay: ${index * 50}ms`}
+            >
+              <div class="flex items-start gap-3">
+                <time
+                  datetime={entry.data.date.toISOString()}
+                  class="font-mono text-sm text-accent shrink-0"
+                >
+                  {formatDate(entry.data.date)}
+                </time>
+                <div class="text-fg3 text-sm leading-relaxed line-clamp-2">
+                  <Content />
+                </div>
               </div>
-            </div>
-          </article>
-        );
-      })}
+            </article>
+          );
+        })
+      }
     </div>
 
     <div class="fade-in mt-8" style="transition-delay: 200ms">

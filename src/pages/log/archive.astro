@@ -36,49 +36,51 @@ const years = Object.keys(logsByYear)
         </h1>
       </div>
 
-      {years.map((year, yearIndex) => (
-        <section class="mb-12">
-          <h2
-            class="fade-in font-mono text-lg text-accent mb-6"
-            style={`transition-delay: ${yearIndex * 100}ms`}
-          >
-            {year}
-          </h2>
-          <div class="space-y-6">
-            {logsByYear[year].map(async (entry, index) => {
-              const { Content } = await render(entry);
-              return (
-                <article
-                  id={entry.id}
-                  class="fade-in scroll-mt-20 border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
-                  style={`transition-delay: ${yearIndex * 100 + index * 50}ms`}
-                >
-                  <div class="flex items-center gap-3 mb-2">
-                    <time
-                      datetime={entry.data.date.toISOString()}
-                      class="font-mono text-sm text-accent"
-                    >
-                      {formatDate(entry.data.date)}
-                    </time>
-                    {entry.data.tags && (
-                      <div class="flex gap-2">
-                        {entry.data.tags.map((tag: string) => (
-                          <span class="font-mono text-xs text-fg3 bg-bg1 px-2 py-0.5 rounded">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div class="text-fg1 leading-relaxed sm:text-justify">
-                    <Content />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      {
+        years.map((year, yearIndex) => (
+          <section class="mb-12">
+            <h2
+              class="fade-in font-mono text-lg text-accent mb-6"
+              style={`transition-delay: ${yearIndex * 100}ms`}
+            >
+              {year}
+            </h2>
+            <div class="space-y-6">
+              {logsByYear[year].map(async (entry, index) => {
+                const { Content } = await render(entry);
+                return (
+                  <article
+                    id={entry.id}
+                    class="fade-in scroll-mt-20 border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
+                    style={`transition-delay: ${yearIndex * 100 + index * 50}ms`}
+                  >
+                    <div class="flex items-center gap-3 mb-2">
+                      <time
+                        datetime={entry.data.date.toISOString()}
+                        class="font-mono text-sm text-accent"
+                      >
+                        {formatDate(entry.data.date)}
+                      </time>
+                      {entry.data.tags && (
+                        <div class="flex gap-2">
+                          {entry.data.tags.map((tag: string) => (
+                            <span class="font-mono text-xs text-fg3 bg-bg1 px-2 py-0.5 rounded">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div class="text-fg1 leading-relaxed sm:text-justify">
+                      <Content />
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      }
 
       <div class="mt-12 fade-in">
         <a

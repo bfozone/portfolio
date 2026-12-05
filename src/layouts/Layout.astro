@@ -62,11 +62,13 @@ Astro.csp?.insertScriptHash(
       content="Benjamin Fink portfolio cover image"
     />
 
-    {noindex ? (
-      <meta name="robots" content="noindex" />
-    ) : (
-      <link rel="canonical" href={canonicalUrl} />
-    )}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonicalUrl} />
+      )
+    }
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -108,9 +110,7 @@ Astro.csp?.insertScriptHash(
     }
   </head>
   <body>
-    <a href="#main-content" class="skip-link">
-      Skip to main content
-    </a>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <slot />
     <BackToTop />
 
