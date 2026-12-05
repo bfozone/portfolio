@@ -9,7 +9,9 @@ import FooterMinimal from "../components/FooterMinimal.astro";
   <main id="main-content" class="pt-32 pb-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="fade-in">
-        <h1 class="font-mono text-sm text-red mb-4">&gt; error 404</h1>
+        <h1 class="font-mono text-sm text-green mb-4">
+          <span aria-hidden="true">&gt;&nbsp;</span>error 404
+        </h1>
         <p class="text-fg3 mb-8">
           Nothing here. The page you're looking for doesn't exist.
         </p>
@@ -19,7 +21,7 @@ import FooterMinimal from "../components/FooterMinimal.astro";
           href="/"
           class="font-mono text-sm text-fg3 hover:text-accent transition-colors"
         >
-          &lt;- back
+          <span aria-hidden="true">&lt;-&nbsp;</span>back
         </a>
       </div>
     </div>

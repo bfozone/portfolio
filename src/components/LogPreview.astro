@@ -7,10 +7,12 @@ const PREVIEW_LIMIT = 4;
 const recentLogs = (await getSortedLogs()).slice(0, PREVIEW_LIMIT);
 ---
 
-<section id="log" class="py-20">
+<section id="log" class="pt-10 pb-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
-      <h2 class="font-mono text-sm text-green mb-8">&gt; log.latest</h2>
+      <h2 class="font-mono text-sm text-green mb-8">
+        <span aria-hidden="true">&gt;&nbsp;</span>log.latest
+      </h2>
     </div>
 
     <div class="space-y-4 max-w-3xl">
@@ -19,15 +21,17 @@ const recentLogs = (await getSortedLogs()).slice(0, PREVIEW_LIMIT);
         return (
           <article
             class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
-            style={`transition-delay: ${index * 50}ms`}
+            style={`--fade-delay: ${index * 50}ms`}
           >
             <div class="flex items-start gap-3">
-              <time
-                datetime={entry.data.date.toISOString()}
-                class="font-mono text-sm text-accent shrink-0"
+              <a
+                href={`/log/archive/#${entry.id}`}
+                class="font-mono text-sm shrink-0"
               >
-                {formatDate(entry.data.date)}
-              </time>
+                <time datetime={entry.data.date.toISOString()}>
+                  {formatDate(entry.data.date)}
+                </time>
+              </a>
               <div class="text-fg3 text-sm leading-relaxed line-clamp-2">
                 <Content />
               </div>
@@ -37,12 +41,12 @@ const recentLogs = (await getSortedLogs()).slice(0, PREVIEW_LIMIT);
       })}
     </div>
 
-    <div class="fade-in mt-8" style="transition-delay: 200ms">
+    <div class="fade-in mt-8" style="--fade-delay: 200ms">
       <a
         href="/log/"
         class="font-mono text-sm text-fg3 hover:text-accent transition-colors"
       >
-        &gt; view all entries
+        <span aria-hidden="true">&gt;&nbsp;</span>view all entries
       </a>
     </div>
   </div>

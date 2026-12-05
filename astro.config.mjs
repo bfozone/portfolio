@@ -8,13 +8,14 @@ export default defineConfig({
   // Hack Nerd Font, subset to Latin (src/assets/fonts). Astro serves the
   // files under hashed names, writes the @font-face rules, and adds a
   // fallback font sized to match, so text doesn't shift when it loads.
-  // <Font cssVariable="--font-hack"> in Layout.astro outputs it.
+  // <Font cssVariable="--font-hack"> in Layout.astro outputs it. Regular
+  // weight only: the mono is for labels, which DESIGN.md sets at 400.
   fonts: [
     {
       provider: fontProviders.local(),
       name: "Hack Nerd Font",
       cssVariable: "--font-hack",
-      weights: [400, 700],
+      weights: [400],
       styles: ["normal"],
       fallbacks: ["Hack", "ui-monospace", "monospace"],
       options: {
@@ -22,11 +23,6 @@ export default defineConfig({
           {
             src: ["./src/assets/fonts/HackNerdFont-Regular.woff2"],
             weight: 400,
-            style: "normal",
-          },
-          {
-            src: ["./src/assets/fonts/HackNerdFont-Bold.woff2"],
-            weight: 700,
             style: "normal",
           },
         ],

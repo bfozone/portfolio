@@ -15,7 +15,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 // Theme initialization. It has to stay an inline, blocking script in <head>
 // so the theme is set before first paint, and Astro's CSP doesn't hash
 // is:inline scripts, so register its hash here (computed from the code
-// itself, so it can't go stale).
+// itself, so it can't go stale). It also adds the js class, which lets CSS
+// hide content for the fade-in only when a script will reveal it, and points
+// the browser's theme-color at the page background (bg0 of each theme).
 const themeScript = `(function () {
   let theme = "dark";
   try {
@@ -23,7 +25,16 @@ const themeScript = `(function () {
   } catch (error) {
     // Storage can be blocked (e.g., private mode); fall back to default.
   }
-  document.documentElement.setAttribute("data-theme", theme);
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.classList.add("js");
+  // If the reveal script never runs (blocked or failed to load), show
+  // everything rather than leave the page blank.
+  setTimeout(function () {
+    if (!window.__fadeObserver) root.classList.remove("js");
+  }, 3000);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "light" ? "#fbf1c7" : "#282828");
 })();`;
 Astro.csp?.insertScriptHash(
   `sha256-${createHash("sha256").update(themeScript).digest("base64")}`,
@@ -35,6 +46,8 @@ Astro.csp?.insertScriptHash(
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Before the theme script, which sets it to the stored theme -->
+    <meta name="theme-color" content="#282828" />
 
     <script is:inline set:html={themeScript} />
     <meta name="description" content={description} />
@@ -72,16 +85,6 @@ Astro.csp?.insertScriptHash(
       type="application/rss+xml"
       title="Benjamin Fink - Log"
       href="/rss.xml"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#282828"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#fbf1c7"
     />
 
     <!-- Fonts - Hack Nerd Font (Mono), configured in astro.config.mjs; body
