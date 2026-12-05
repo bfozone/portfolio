@@ -140,7 +140,7 @@ Dark is the default and the main design target. Light mode is a full equal: ever
 - Orange as the single interactive accent.
 - Flat surfaces; depth from tone and 1px borders.
 - System sans for human text, Hack Nerd Font for machine text.
-- Quiet motion: fade-in on scroll (only when JavaScript runs; the page reads fully without it), 200ms color changes, a blinking cursor in the hero.
+- Quiet motion: fade-in on scroll (only when JavaScript runs; the page reads fully without it), 200ms color changes, a hero cursor that blinks five times and then holds, and a single ring pulse on the current role. Nothing moves for more than five seconds.
 
 ## Colors
 
@@ -148,12 +148,12 @@ Warm, low-saturation Gruvbox: brown-blacks and cream, with the bright accents us
 
 ### Primary
 
-- **Ember Orange** (orange): the one interactive color. Links, hover states, the primary button, active tabs, the current nav page, card borders on hover, focus rings, text selection, the back-to-top arrow, experience timeline dots, and log dates (which link to the entry in the archive). Exposed as the semantic `accent`.
+- **Ember Orange** (orange): the one interactive color. Links, hover states, the primary button, active tabs, the current nav page, card borders on hover, focus rings, text selection, the back-to-top arrow, the experience timeline dots (markers, the one non-interactive use), and log dates (which link to the entry in the archive). Exposed as the semantic `accent`.
 - **Lamp Yellow** (yellow): hover state of the accent in dark mode, moving away from the dark background. In light mode the hover is Faded Red (light-red) instead, because yellow is too light to read on cream.
 
 ### Secondary
 
-- **Prompt Green** (green): the command-line color. Section headings (`> cogitator.*`), the `.` in the `bf.` logo, the hero prompt text, experience periods, `> impact:` labels, and `> demo` links.
+- **Prompt Green** (green): the command-line color. Section headings (`> cogitator.*`), the `.` in the `bf.` logo, the hero prompt text, experience and education periods, and `> impact:` labels. Green never marks a link.
 
 ### Tertiary
 
@@ -172,7 +172,7 @@ Warm, low-saturation Gruvbox: brown-blacks and cream, with the bright accents us
 
 ### Named Rules
 
-**The One Accent Rule.** Orange is the only color that means "you can act on this". Green is for prompts, aqua for secondary labels, and the remaining accents only tag skill categories.
+**The One Accent Rule.** Orange is the only color that means "you can act on this". Text that does nothing (company names, archive years) is never orange, and text links are fg3 at rest, turning orange on hover. Green is for prompts, aqua for secondary labels, and the remaining accents only tag skill categories.
 
 **The Readable Accent Rule.** Every accent used for text reaches 4.5:1 on bg0 and bg0-h in both themes. That is why the light green, yellow, and aqua differ slightly from upstream Gruvbox (#79740e, #b57614, #427b58); don't put the upstream values back.
 
@@ -182,14 +182,14 @@ Warm, low-saturation Gruvbox: brown-blacks and cream, with the bright accents us
 
 **Display Font:** system sans (`ui-sans-serif, system-ui, sans-serif`)
 **Body Font:** system sans
-**Label/Mono Font:** Hack Nerd Font (with Hack, ui-monospace, monospace), Latin subset, 400 and 700, self-hosted through Astro's Fonts API
+**Label/Mono Font:** Hack Nerd Font (with Hack, ui-monospace, monospace), Latin subset, regular weight (400) only, self-hosted through Astro's Fonts API and preloaded
 
 **Character:** A neutral sans carries the person and the prose; a monospace carries the machine. The contrast between the two is the terminal effect, so neither should take over the other's job.
 
 ### Hierarchy
 
 - **Display** (700, 2.25rem / 3rem / 3.75rem at mobile / sm / lg, line-height 1): the name in the hero. Used once per page.
-- **Prompt** (mono 400, 1rem / 1.125rem / 1.25rem at mobile / sm / md): the typed title line under the name, after a `> ` and before a blinking `_` cursor.
+- **Prompt** (mono 400, 1rem / 1.125rem / 1.25rem at mobile / sm / md): the typed title line under the name, after a `> ` and before a `_` cursor that blinks five times and then holds.
 - **Title** (600, 1.125rem): job titles, project names.
 - **Body lead** (400, 1.125rem, line-height 1.625): the about paragraphs. Max width 48rem.
 - **Body** (400, 0.875rem, line-height 1.625): card descriptions, highlights, log text. Justified from the sm breakpoint up inside cards, with hyphenation at the same widths so narrow cards don't open gaps between words. Headings use `text-wrap: balance` and prose `text-wrap: pretty`, so no line ends on a single word.
@@ -204,7 +204,7 @@ Warm, low-saturation Gruvbox: brown-blacks and cream, with the bright accents us
 
 ## Layout
 
-One centered column with a 64rem max width (48rem for the log pages and for prose blocks), 16px side padding on mobile and 24px from 640px up. Sections stack vertically with 80px top and bottom padding and are reachable from the fixed header by anchor (scroll offset 80px). The experience section breaks the rhythm with a full-width bg0-h band.
+One centered column with a 64rem max width (48rem for the log pages and for prose blocks), 16px side padding on mobile and 24px from 640px up. Sections stack vertically with 80px top and bottom padding, except the opening: hero, about, and the log preview sit closer (about 112px and 80px apart) so they read as one block. Sections are reachable from the fixed header by anchor (scroll offset 80px). The experience section breaks the rhythm with a full-width bg0-h band.
 
 Grids are simple: project cards and skill accordions go to two columns from 768px, a single column below. Gaps are 12px between skill accordions, 24px between project cards, 32px between experience entries. Headings sit 48px above their content (32px on the about and log blocks).
 
@@ -214,7 +214,7 @@ Breakpoints are Tailwind's defaults; only sm (640px) and md (768px) change the l
 
 Flat. There are no shadows at rest or on hover. Depth comes from two things: tone (bg0-h against bg0, alternating between nested surfaces) and 1px Ash Border outlines. The fixed header is the one layered surface: bg0 at 80% opacity with a medium backdrop blur and a bottom border.
 
-The experience timeline dots pulse in opacity (1 to 0.5 and back over 2s, Tailwind's `pulse`; the custom orange-ring keyframes in global.css share that name and lose to it). The pulse is switched off with all other motion under reduced motion.
+The only glow is on the current role's timeline dot: when it scrolls into view it sends out an orange ring twice (box-shadow growing from 0 to 8px and fading, 2s each), then rests. The other dots are still. The keyframes are named `timeline-pulse`, because Tailwind's own `pulse` would replace a same-named rule. Reduced motion switches it off.
 
 ### Named Rules
 
@@ -234,7 +234,7 @@ Gentle, consistent rounding: 8px on cards, buttons, accordions, and the certific
 - **Primary:** Ember Orange fill with text on accent (hero "Get in Touch").
 - **Hover / Focus:** fill shifts to the accent hover (yellow dark, red light) over 200ms; keyboard focus shows a 2px orange outline 2px out.
 - **Ghost:** transparent with a 1px Ash Border and Parchment text; the border turns orange on hover (hero "GitHub").
-- **Text actions:** mono `> view all entries`, `> demo`, `> github` links in fg3 or green, turning orange on hover.
+- **Text actions:** mono `> view all entries`, `> demo`, `> github`, `> CQF` links in fg3, turning orange on hover.
 - **Back to top:** fixed bottom right after 400px of scroll; 20px orange arrow in a bordered bg0-h square (12px padding, 8px radius, no shadow); the border turns orange on hover.
 
 ### Chips
@@ -252,7 +252,7 @@ Gentle, consistent rounding: 8px on cards, buttons, accordions, and the certific
 
 ### Navigation
 
-- **Header:** fixed, translucent bg0 with blur, bottom border. Logo `bf.` in mono semibold fg1 with a green dot.
+- **Header:** fixed, translucent bg0 with blur, bottom border. Logo `bf.` in mono regular fg1 with a green dot.
 - **Links:** lowercase mono 0.875rem in fg3; hover turns orange and grows a 2px orange underline from the left over 300ms. The current page (`aria-current="page"`, the log) stays orange and underlined.
 - **Mobile:** below 640px a menu button opens a full-screen bg0-h overlay.
 - **Theme toggle:** 20px icon in a small square button (8px padding, 8px radius, bg0-h fill, 1px Ash Border); the fill steps to bg1 on hover.
@@ -263,11 +263,11 @@ Gentle, consistent rounding: 8px on cards, buttons, accordions, and the certific
 
 ### Experience Timeline (signature)
 
-A 2px Ash Border vertical rule with a 16px orange dot per role (pulsing), and a bg0 card per role holding title, orange company line, department, a green mono period, and `▹` aqua bullet highlights. The rule turns orange on hover.
+A 2px Ash Border vertical rule with a 16px orange dot per role (only the current role's pulses), and a bg0 card per role holding title, a company line in fg2 at medium weight with the location in fg3, department, a green mono period, and `▹` aqua bullet highlights. The rule turns orange on hover.
 
 ### Log Entry (signature)
 
-A 2px left rule in Ash Border, orange on hover, with an orange mono date that links to the entry in the archive. Entry text is fg3 at body size in the home preview, clamped to two lines, and fg1 at base size on the log pages.
+A 2px left rule in Ash Border, orange on hover, with an orange mono date that links to the entry in the archive. Entry text is fg3 at body size in the home preview, clamped to two lines, and fg1 at base size on the log pages. On the log pages, tags follow the date as plain mono `#tag` text in fg3 (no pill), so they don't read as filters.
 
 ## Do's and Don'ts
 
@@ -277,7 +277,8 @@ A 2px left rule in Ash Border, orange on hover, with an orange mono date that li
 - **Do** use palette names (`text-fg3`, `bg-bg0-h`, `border-bg2`, `text-accent`) so both themes work from one class list.
 - **Do** keep orange for things you can act on, and turn borders orange on hover (200ms) instead of adding shadows.
 - **Do** put dates, periods, tags, and flags in Hack Nerd Font, and names, titles, and sentences in the system sans.
-- **Do** add `fade-in` to new blocks with a 50 to 100ms stagger, and make sure they read correctly with motion reduced.
+- **Do** add `fade-in` to new blocks with a 50 to 100ms stagger (set as `--fade-delay`, capped at 4 steps), and make sure they read correctly with motion reduced.
+- **Do** keep any repeating motion under five seconds (a few iterations, then rest).
 - **Do** check every change in both the dark and light themes, and in print (Save as PDF uses the light palette and expands everything).
 - **Do** wrap decorative prompt glyphs (`> `, `<- `, `▹`, the cursor) in `aria-hidden` spans, so screen readers read the command, not the punctuation.
 
@@ -288,4 +289,5 @@ A 2px left rule in Ash Border, orange on hover, with an orange mono date that li
 - **Don't** use the category accents (red, blue, purple, yellow) for interaction or emphasis outside the skill categories.
 - **Don't** set prose or long text in monospace, or section headings in large display type.
 - **Don't** use corners other than 4px, 8px, or full circles for dots.
+- **Don't** use bold or semibold monospace; only the regular Hack weight ships.
 - **Don't** add web fonts or third-party scripts; new origins need CSP changes in both `astro.config.mjs` and `nginx.conf`.
