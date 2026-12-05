@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T04:21:47+00:00",
+  "generatedAt": "2026-12-05T05:16:34+00:00",
   "title": "Design System: Benjamin Fink",
   "extensions": {
     "colorMeta": {
@@ -502,31 +502,31 @@
       "light-green": {
         "role": "secondary",
         "displayName": "Prompt Green (light theme)",
-        "canonical": "#79740e",
+        "canonical": "#736f10",
         "tonalRamp": [
-          "oklch(15.0% 0.028 106.5)",
-          "oklch(26.4% 0.046 106.5)",
-          "oklch(37.9% 0.078 106.5)",
-          "oklch(49.3% 0.110 106.5)",
-          "oklch(60.7% 0.110 106.5)",
-          "oklch(72.1% 0.078 106.5)",
-          "oklch(83.6% 0.046 106.5)",
-          "oklch(95.0% 0.028 106.5)"
+          "oklch(15.0% 0.027 106.9)",
+          "oklch(26.4% 0.044 106.9)",
+          "oklch(37.9% 0.075 106.9)",
+          "oklch(49.3% 0.106 106.9)",
+          "oklch(60.7% 0.106 106.9)",
+          "oklch(72.1% 0.075 106.9)",
+          "oklch(83.6% 0.044 106.9)",
+          "oklch(95.0% 0.027 106.9)"
         ]
       },
       "light-yellow": {
         "role": "primary",
         "displayName": "Lamp Yellow (light theme)",
-        "canonical": "#b57614",
+        "canonical": "#926219",
         "tonalRamp": [
-          "oklch(15.0% 0.032 70.7)",
-          "oklch(26.4% 0.052 70.7)",
-          "oklch(37.9% 0.089 70.7)",
-          "oklch(49.3% 0.125 70.7)",
-          "oklch(60.7% 0.125 70.7)",
-          "oklch(72.1% 0.089 70.7)",
-          "oklch(83.6% 0.052 70.7)",
-          "oklch(95.0% 0.032 70.7)"
+          "oklch(15.0% 0.026 72.2)",
+          "oklch(26.4% 0.043 72.2)",
+          "oklch(37.9% 0.073 72.2)",
+          "oklch(49.3% 0.103 72.2)",
+          "oklch(60.7% 0.103 72.2)",
+          "oklch(72.1% 0.073 72.2)",
+          "oklch(83.6% 0.043 72.2)",
+          "oklch(95.0% 0.026 72.2)"
         ]
       },
       "light-blue": {
@@ -562,16 +562,16 @@
       "light-aqua": {
         "role": "tertiary",
         "displayName": "Sage Aqua (light theme)",
-        "canonical": "#427b58",
+        "canonical": "#417756",
         "tonalRamp": [
-          "oklch(15.0% 0.021 155.4)",
-          "oklch(26.4% 0.034 155.4)",
-          "oklch(37.9% 0.057 155.4)",
-          "oklch(49.3% 0.081 155.4)",
-          "oklch(60.7% 0.081 155.4)",
-          "oklch(72.1% 0.057 155.4)",
-          "oklch(83.6% 0.034 155.4)",
-          "oklch(95.0% 0.021 155.4)"
+          "oklch(15.0% 0.020 155.6)",
+          "oklch(26.4% 0.032 155.6)",
+          "oklch(37.9% 0.055 155.6)",
+          "oklch(49.3% 0.077 155.6)",
+          "oklch(60.7% 0.077 155.6)",
+          "oklch(72.1% 0.055 155.6)",
+          "oklch(83.6% 0.032 155.6)",
+          "oklch(95.0% 0.020 155.6)"
         ]
       },
       "light-orange": {
@@ -620,13 +620,7 @@
         "purpose": "Tech-stack chips and project periods."
       }
     },
-    "shadows": [
-      {
-        "name": "timeline-pulse",
-        "value": "0 0 0 8px transparent (animated from 0 0 0 0 var(--color-accent))",
-        "purpose": "Pulsing ring on experience timeline dots. The only shadow in the system."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
         "name": "fade-in",
@@ -655,8 +649,8 @@
       },
       {
         "name": "timeline-pulse",
-        "value": "2s ease-in-out infinite",
-        "purpose": "Experience timeline dots. All motion is disabled under prefers-reduced-motion."
+        "value": "opacity 1 to 0.5, 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "purpose": "Experience timeline dots (Tailwind pulse). All motion is disabled under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -738,28 +732,40 @@
       "css": ".ds-log { display: flex; gap: 12px; padding: 8px 0 8px 16px; border-left: 2px solid var(--gb-bg2); transition: border-color 0.2s; } .ds-log:hover { border-left-color: var(--gb-orange); } .ds-log-date { flex-shrink: 0; font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; color: var(--gb-orange); } .ds-log-text { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.625; color: var(--gb-fg3); }"
     },
     {
+      "name": "Back to Top",
+      "kind": "button",
+      "description": "Fixed bottom-right button after 400px of scroll: orange arrow in a flat bordered square.",
+      "html": "<button class=\"ds-top\" aria-label=\"Back to top\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M5 10l7-7m0 0l7 7m-7-7v18\"/></svg></button>",
+      "css": ".ds-top {{ display: inline-flex; padding: 12px; color: var(--gb-orange); background: var(--gb-bg0-h); border: 1px solid var(--gb-bg2); border-radius: 8px; cursor: pointer; transition: border-color 0.2s; }} .ds-top:hover {{ border-color: var(--gb-orange); }} .ds-top:focus-visible {{ outline: 2px solid var(--gb-orange); outline-offset: 2px; }}"
+    },
+    {
       "name": "Experience Timeline Item",
       "kind": "custom",
       "description": "Vertical rule with a pulsing orange dot and a flat role card.",
       "html": "<div class=\"ds-tl\"><span class=\"ds-tl-dot\"></span><div class=\"ds-tl-card\"><h3>Head of Investment Performance and Risk Controlling</h3><p class=\"ds-tl-co\">Basler Kantonalbank (BLKB)</p><span class=\"ds-tl-period\">August 2026 – Present</span><ul><li>Build the investment risk framework and the analytics stack behind it</li></ul></div></div>",
-      "css": ".ds-tl { position: relative; padding-left: 32px; border-left: 2px solid var(--gb-bg2); font-family: ui-sans-serif, system-ui, sans-serif; transition: border-color 0.2s; } .ds-tl:hover { border-left-color: var(--gb-orange); } .ds-tl-dot { position: absolute; left: -9px; top: 0; width: 16px; height: 16px; box-sizing: border-box; border-radius: 9999px; background: var(--gb-orange); border: 4px solid var(--gb-bg0-h); animation: ds-pulse 2s ease-in-out infinite; } @keyframes ds-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--gb-orange); } 50% { box-shadow: 0 0 0 8px transparent; } } @media (prefers-reduced-motion: reduce) { .ds-tl-dot { animation: none; } } .ds-tl-card { padding: 24px; background: var(--gb-bg0); border: 1px solid var(--gb-bg2); border-radius: 8px; transition: border-color 0.2s; } .ds-tl-card:hover { border-color: var(--gb-orange); } .ds-tl-card h3 { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--gb-fg1); } .ds-tl-co { margin: 0; font-weight: 500; color: var(--gb-orange); } .ds-tl-period { font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; color: var(--gb-green); } .ds-tl-card ul { margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.625; color: var(--gb-fg3); } .ds-tl-card li::before { content: '\\25B9'; margin-right: 12px; color: var(--gb-aqua); }"
+      "css": ".ds-tl { position: relative; padding-left: 32px; border-left: 2px solid var(--gb-bg2); font-family: ui-sans-serif, system-ui, sans-serif; transition: border-color 0.2s; } .ds-tl:hover { border-left-color: var(--gb-orange); } .ds-tl-dot { position: absolute; left: -9px; top: 0; width: 16px; height: 16px; box-sizing: border-box; border-radius: 9999px; background: var(--gb-orange); border: 4px solid var(--gb-bg0-h); animation: ds-pulse 2s ease-in-out infinite; } @keyframes ds-pulse { 50% { opacity: 0.5; } } @media (prefers-reduced-motion: reduce) { .ds-tl-dot { animation: none; } } .ds-tl-card { padding: 24px; background: var(--gb-bg0); border: 1px solid var(--gb-bg2); border-radius: 8px; transition: border-color 0.2s; } .ds-tl-card:hover { border-color: var(--gb-orange); } .ds-tl-card h3 { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--gb-fg1); } .ds-tl-co { margin: 0; font-weight: 500; color: var(--gb-orange); } .ds-tl-period { font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; color: var(--gb-green); } .ds-tl-card ul { margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.625; color: var(--gb-fg3); } .ds-tl-card li::before { content: '\\25B9'; margin-right: 12px; color: var(--gb-aqua); }"
     }
   ],
   "narrative": {
     "northStar": "The Risk Terminal",
-    "overview": "The site reads like a well-kept terminal session on a warm Gruvbox background. Every section opens with a command (`> cogitator.about`, `> log.latest`) and the content below is its output. The terminal is a frame, not a costume: names, job titles, and prose are set in a plain system sans so they read like a document, while the monospace is kept for what a machine would print, such as prompts, dates, tags, and periods.\n\nThe mood is calm and precise. Color labels things instead of decorating them, surfaces are flat, and motion stays out of the way. Density is moderate: a single centered column, generous section spacing, and compact cards that hold real detail (impact lines, tech stacks, highlights) without crowding.\n\nDark is the default and the main design target. Light mode is a full equal: every token has a Gruvbox light value, and components use palette names, never raw colors, so both themes come from the same markup.",
+    "overview": "The site reads like a well-kept terminal session on a warm Gruvbox background. Every section opens with a command (`> cogitator.about`, `> log.latest`) and the content below is its output. The terminal is a frame, not a costume: names, job titles, and prose are set in a plain system sans so they read like a document, while the monospace is kept for what a machine would print, such as prompts, dates, tags, and periods.\n\nThe mood is calm and precise. Color labels things instead of decorating them, surfaces are flat, and motion stays out of the way. Density is moderate: a single centered column, generous section spacing, and compact cards that hold real detail (impact lines, tech stacks, highlights) without crowding.\n\nDark is the default and the main design target. Light mode is a full equal: every token has a Gruvbox light value, and components use palette names, never raw colors, so both themes come from the same markup.\n\n- Gruvbox medium contrast, dark default, light toggle; accents are the \"bright\" set in dark and the \"faded\" set in light, with green, yellow, and aqua darkened slightly so small text passes WCAG AA.\n- Green monospace command lines as section headings, never large display headings.\n- Orange as the single interactive accent.\n- Flat surfaces; depth from tone and 1px borders.\n- System sans for human text, Hack Nerd Font for machine text.\n- Quiet motion: fade-in on scroll (only when JavaScript runs; the page reads fully without it), 200ms color changes, a blinking cursor in the hero.",
     "keyCharacteristics": [
-      "Gruvbox medium contrast, dark default, light toggle; accents are the \"bright\" set in dark and the \"faded\" set in light.",
+      "Gruvbox medium contrast, dark default, light toggle; accents are the \"bright\" set in dark and the \"faded\" set in light, with green, yellow, and aqua darkened slightly so small text passes WCAG AA.",
       "Green monospace command lines as section headings, never large display headings.",
       "Orange as the single interactive accent.",
       "Flat surfaces; depth from tone and 1px borders.",
       "System sans for human text, Hack Nerd Font for machine text.",
-      "Quiet motion: fade-in on scroll, 200ms color changes, a blinking cursor in the hero."
+      "Quiet motion: fade-in on scroll (only when JavaScript runs; the page reads fully without it), 200ms color changes, a blinking cursor in the hero."
     ],
     "rules": [
       {
         "name": "The One Accent Rule",
         "body": "Orange is the only color that means \"you can act on this\". Green is for prompts, aqua for secondary labels, and the remaining accents only tag skill categories.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Accent Rule",
+        "body": "Every accent used for text reaches 4.5:1 on bg0 and bg0-h in both themes. That is why the light green, yellow, and aqua differ slightly from upstream Gruvbox (#79740e, #b57614, #427b58); don't put the upstream values back.",
         "section": "colors"
       },
       {
@@ -794,7 +800,8 @@
       "Do keep orange for things you can act on, and turn borders orange on hover (200ms) instead of adding shadows.",
       "Do put dates, periods, tags, and flags in Hack Nerd Font, and names, titles, and sentences in the system sans.",
       "Do add `fade-in` to new blocks with a 50 to 100ms stagger, and make sure they read correctly with motion reduced.",
-      "Do check every change in both the dark and light themes."
+      "Do check every change in both the dark and light themes, and in print (Save as PDF uses the light palette and expands everything).",
+      "Do wrap decorative prompt glyphs (`> `, `<- `, `▹`, the cursor) in `aria-hidden` spans, so screen readers read the command, not the punctuation."
     ],
     "donts": [
       "Don't add shadows, gradients, glassmorphism beyond the header, or hover lifts and scales.",
