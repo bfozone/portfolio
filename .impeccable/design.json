@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T04:21:47+00:00",
+  "title": "Design System: Benjamin Fink",
+  "extensions": {
+    "colorMeta": {
+      "bg0-h": {
+        "role": "neutral",
+        "displayName": "Hard Charcoal",
+        "canonical": "#1d2021",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 219.7)",
+          "oklch(26.4% 0.002 219.7)",
+          "oklch(37.9% 0.003 219.7)",
+          "oklch(49.3% 0.005 219.7)",
+          "oklch(60.7% 0.005 219.7)",
+          "oklch(72.1% 0.003 219.7)",
+          "oklch(83.6% 0.002 219.7)",
+          "oklch(95.0% 0.001 219.7)"
+        ]
+      },
+      "bg0": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#282828",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "bg0-s": {
+        "role": "neutral",
+        "displayName": "Soft Charcoal",
+        "canonical": "#32302f",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 48.6)",
+          "oklch(26.4% 0.001 48.6)",
+          "oklch(37.9% 0.002 48.6)",
+          "oklch(49.3% 0.003 48.6)",
+          "oklch(60.7% 0.003 48.6)",
+          "oklch(72.1% 0.002 48.6)",
+          "oklch(83.6% 0.001 48.6)",
+          "oklch(95.0% 0.001 48.6)"
+        ]
+      },
+      "bg1": {
+        "role": "neutral",
+        "displayName": "Charcoal Raised",
+        "canonical": "#3c3836",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 48.5)",
+          "oklch(26.4% 0.003 48.5)",
+          "oklch(37.9% 0.005 48.5)",
+          "oklch(49.3% 0.006 48.5)",
+          "oklch(60.7% 0.006 48.5)",
+          "oklch(72.1% 0.005 48.5)",
+          "oklch(83.6% 0.003 48.5)",
+          "oklch(95.0% 0.002 48.5)"
+        ]
+      },
+      "bg2": {
+        "role": "neutral",
+        "displayName": "Ash Border",
+        "canonical": "#504945",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 51.9)",
+          "oklch(26.4% 0.005 51.9)",
+          "oklch(37.9% 0.008 51.9)",
+          "oklch(49.3% 0.011 51.9)",
+          "oklch(60.7% 0.011 51.9)",
+          "oklch(72.1% 0.008 51.9)",
+          "oklch(83.6% 0.005 51.9)",
+          "oklch(95.0% 0.003 51.9)"
+        ]
+      },
+      "bg3": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "canonical": "#665c54",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 61.0)",
+          "oklch(26.4% 0.007 61.0)",
+          "oklch(37.9% 0.013 61.0)",
+          "oklch(49.3% 0.018 61.0)",
+          "oklch(60.7% 0.018 61.0)",
+          "oklch(72.1% 0.013 61.0)",
+          "oklch(83.6% 0.007 61.0)",
+          "oklch(95.0% 0.005 61.0)"
+        ]
+      },
+      "bg4": {
+        "role": "neutral",
+        "displayName": "Smoke Light",
+        "canonical": "#7c6f64",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 62.6)",
+          "oklch(26.4% 0.010 62.6)",
+          "oklch(37.9% 0.016 62.6)",
+          "oklch(49.3% 0.023 62.6)",
+          "oklch(60.7% 0.023 62.6)",
+          "oklch(72.1% 0.016 62.6)",
+          "oklch(83.6% 0.010 62.6)",
+          "oklch(95.0% 0.006 62.6)"
+        ]
+      },
+      "fg0": {
+        "role": "neutral",
+        "displayName": "Bright Parchment",
+        "canonical": "#fbf1c7",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 96.2)",
+          "oklch(26.4% 0.023 96.2)",
+          "oklch(37.9% 0.039 96.2)",
+          "oklch(49.3% 0.054 96.2)",
+          "oklch(60.7% 0.054 96.2)",
+          "oklch(72.1% 0.039 96.2)",
+          "oklch(83.6% 0.023 96.2)",
+          "oklch(95.0% 0.014 96.2)"
+        ]
+      },
+      "fg1": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#ebdbb2",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 89.2)",
+          "oklch(26.4% 0.023 89.2)",
+          "oklch(37.9% 0.039 89.2)",
+          "oklch(49.3% 0.056 89.2)",
+          "oklch(60.7% 0.056 89.2)",
+          "oklch(72.1% 0.039 89.2)",
+          "oklch(83.6% 0.023 89.2)",
+          "oklch(95.0% 0.014 89.2)"
+        ]
+      },
+      "fg2": {
+        "role": "neutral",
+        "displayName": "Parchment Dim",
+        "canonical": "#d5c4a1",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 85.1)",
+          "oklch(26.4% 0.021 85.1)",
+          "oklch(37.9% 0.035 85.1)",
+          "oklch(49.3% 0.050 85.1)",
+          "oklch(60.7% 0.050 85.1)",
+          "oklch(72.1% 0.035 85.1)",
+          "oklch(83.6% 0.021 85.1)",
+          "oklch(95.0% 0.013 85.1)"
+        ]
+      },
+      "fg3": {
+        "role": "neutral",
+        "displayName": "Faded Parchment",
+        "canonical": "#bdae93",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 82.3)",
+          "oklch(26.4% 0.017 82.3)",
+          "oklch(37.9% 0.029 82.3)",
+          "oklch(49.3% 0.040 82.3)",
+          "oklch(60.7% 0.040 82.3)",
+          "oklch(72.1% 0.029 82.3)",
+          "oklch(83.6% 0.017 82.3)",
+          "oklch(95.0% 0.010 82.3)"
+        ]
+      },
+      "fg4": {
+        "role": "neutral",
+        "displayName": "Faded Parchment Dim",
+        "canonical": "#a89984",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 76.3)",
+          "oklch(26.4% 0.014 76.3)",
+          "oklch(37.9% 0.024 76.3)",
+          "oklch(49.3% 0.034 76.3)",
+          "oklch(60.7% 0.034 76.3)",
+          "oklch(72.1% 0.024 76.3)",
+          "oklch(83.6% 0.014 76.3)",
+          "oklch(95.0% 0.009 76.3)"
+        ]
+      },
+      "gray": {
+        "role": "neutral",
+        "displayName": "Gray",
+        "canonical": "#928374",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 67.3)",
+          "oklch(26.4% 0.012 67.3)",
+          "oklch(37.9% 0.020 67.3)",
+          "oklch(49.3% 0.028 67.3)",
+          "oklch(60.7% 0.028 67.3)",
+          "oklch(72.1% 0.020 67.3)",
+          "oklch(83.6% 0.012 67.3)",
+          "oklch(95.0% 0.007 67.3)"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Category Red",
+        "canonical": "#fb4934",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 30.4)",
+          "oklch(26.4% 0.089 30.4)",
+          "oklch(37.9% 0.151 30.4)",
+          "oklch(49.3% 0.214 30.4)",
+          "oklch(60.7% 0.214 30.4)",
+          "oklch(72.1% 0.151 30.4)",
+          "oklch(83.6% 0.089 30.4)",
+          "oklch(95.0% 0.054 30.4)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Prompt Green",
+        "canonical": "#b8bb26",
+        "tonalRamp": [
+          "oklch(15.0% 0.040 110.8)",
+          "oklch(26.4% 0.065 110.8)",
+          "oklch(37.9% 0.110 110.8)",
+          "oklch(49.3% 0.155 110.8)",
+          "oklch(60.7% 0.155 110.8)",
+          "oklch(72.1% 0.110 110.8)",
+          "oklch(83.6% 0.065 110.8)",
+          "oklch(95.0% 0.040 110.8)"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Lamp Yellow",
+        "canonical": "#fabd2f",
+        "tonalRamp": [
+          "oklch(15.0% 0.040 83.0)",
+          "oklch(26.4% 0.066 83.0)",
+          "oklch(37.9% 0.111 83.0)",
+          "oklch(49.3% 0.157 83.0)",
+          "oklch(60.7% 0.157 83.0)",
+          "oklch(72.1% 0.111 83.0)",
+          "oklch(83.6% 0.066 83.0)",
+          "oklch(95.0% 0.040 83.0)"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Category Blue",
+        "canonical": "#83a598",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 169.8)",
+          "oklch(26.4% 0.017 169.8)",
+          "oklch(37.9% 0.029 169.8)",
+          "oklch(49.3% 0.041 169.8)",
+          "oklch(60.7% 0.041 169.8)",
+          "oklch(72.1% 0.029 169.8)",
+          "oklch(83.6% 0.017 169.8)",
+          "oklch(95.0% 0.010 169.8)"
+        ]
+      },
+      "purple": {
+        "role": "tertiary",
+        "displayName": "Category Purple",
+        "canonical": "#d3869b",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 2.2)",
+          "oklch(26.4% 0.040 2.2)",
+          "oklch(37.9% 0.068 2.2)",
+          "oklch(49.3% 0.096 2.2)",
+          "oklch(60.7% 0.096 2.2)",
+          "oklch(72.1% 0.068 2.2)",
+          "oklch(83.6% 0.040 2.2)",
+          "oklch(95.0% 0.024 2.2)"
+        ]
+      },
+      "aqua": {
+        "role": "tertiary",
+        "displayName": "Sage Aqua",
+        "canonical": "#8ec07c",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 137.7)",
+          "oklch(26.4% 0.044 137.7)",
+          "oklch(37.9% 0.075 137.7)",
+          "oklch(49.3% 0.106 137.7)",
+          "oklch(60.7% 0.106 137.7)",
+          "oklch(72.1% 0.075 137.7)",
+          "oklch(83.6% 0.044 137.7)",
+          "oklch(95.0% 0.027 137.7)"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Ember Orange",
+        "canonical": "#fe8019",
+        "tonalRamp": [
+          "oklch(15.0% 0.046 51.7)",
+          "oklch(26.4% 0.075 51.7)",
+          "oklch(37.9% 0.127 51.7)",
+          "oklch(49.3% 0.179 51.7)",
+          "oklch(60.7% 0.179 51.7)",
+          "oklch(72.1% 0.127 51.7)",
+          "oklch(83.6% 0.075 51.7)",
+          "oklch(95.0% 0.046 51.7)"
+        ]
+      },
+      "light-bg0-h": {
+        "role": "neutral",
+        "displayName": "Hard Charcoal (light theme)",
+        "canonical": "#f9f5d7",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 100.9)",
+          "oklch(26.4% 0.016 100.9)",
+          "oklch(37.9% 0.027 100.9)",
+          "oklch(49.3% 0.039 100.9)",
+          "oklch(60.7% 0.039 100.9)",
+          "oklch(72.1% 0.027 100.9)",
+          "oklch(83.6% 0.016 100.9)",
+          "oklch(95.0% 0.010 100.9)"
+        ]
+      },
+      "light-bg0": {
+        "role": "neutral",
+        "displayName": "Charcoal (light theme)",
+        "canonical": "#fbf1c7",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 96.2)",
+          "oklch(26.4% 0.023 96.2)",
+          "oklch(37.9% 0.039 96.2)",
+          "oklch(49.3% 0.054 96.2)",
+          "oklch(60.7% 0.054 96.2)",
+          "oklch(72.1% 0.039 96.2)",
+          "oklch(83.6% 0.023 96.2)",
+          "oklch(95.0% 0.014 96.2)"
+        ]
+      },
+      "light-bg0-s": {
+        "role": "neutral",
+        "displayName": "Soft Charcoal (light theme)",
+        "canonical": "#f2e5bc",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 92.5)",
+          "oklch(26.4% 0.023 92.5)",
+          "oklch(37.9% 0.039 92.5)",
+          "oklch(49.3% 0.054 92.5)",
+          "oklch(60.7% 0.054 92.5)",
+          "oklch(72.1% 0.039 92.5)",
+          "oklch(83.6% 0.023 92.5)",
+          "oklch(95.0% 0.014 92.5)"
+        ]
+      },
+      "light-bg1": {
+        "role": "neutral",
+        "displayName": "Charcoal Raised (light theme)",
+        "canonical": "#ebdbb2",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 89.2)",
+          "oklch(26.4% 0.023 89.2)",
+          "oklch(37.9% 0.039 89.2)",
+          "oklch(49.3% 0.056 89.2)",
+          "oklch(60.7% 0.056 89.2)",
+          "oklch(72.1% 0.039 89.2)",
+          "oklch(83.6% 0.023 89.2)",
+          "oklch(95.0% 0.014 89.2)"
+        ]
+      },
+      "light-bg2": {
+        "role": "neutral",
+        "displayName": "Ash Border (light theme)",
+        "canonical": "#d5c4a1",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 85.1)",
+          "oklch(26.4% 0.021 85.1)",
+          "oklch(37.9% 0.035 85.1)",
+          "oklch(49.3% 0.050 85.1)",
+          "oklch(60.7% 0.050 85.1)",
+          "oklch(72.1% 0.035 85.1)",
+          "oklch(83.6% 0.021 85.1)",
+          "oklch(95.0% 0.013 85.1)"
+        ]
+      },
+      "light-bg3": {
+        "role": "neutral",
+        "displayName": "Smoke (light theme)",
+        "canonical": "#bdae93",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 82.3)",
+          "oklch(26.4% 0.017 82.3)",
+          "oklch(37.9% 0.029 82.3)",
+          "oklch(49.3% 0.040 82.3)",
+          "oklch(60.7% 0.040 82.3)",
+          "oklch(72.1% 0.029 82.3)",
+          "oklch(83.6% 0.017 82.3)",
+          "oklch(95.0% 0.010 82.3)"
+        ]
+      },
+      "light-bg4": {
+        "role": "neutral",
+        "displayName": "Smoke Light (light theme)",
+        "canonical": "#a89984",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 76.3)",
+          "oklch(26.4% 0.014 76.3)",
+          "oklch(37.9% 0.024 76.3)",
+          "oklch(49.3% 0.034 76.3)",
+          "oklch(60.7% 0.034 76.3)",
+          "oklch(72.1% 0.024 76.3)",
+          "oklch(83.6% 0.014 76.3)",
+          "oklch(95.0% 0.009 76.3)"
+        ]
+      },
+      "light-fg0": {
+        "role": "neutral",
+        "displayName": "Bright Parchment (light theme)",
+        "canonical": "#282828",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "light-fg1": {
+        "role": "neutral",
+        "displayName": "Parchment (light theme)",
+        "canonical": "#3c3836",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 48.5)",
+          "oklch(26.4% 0.003 48.5)",
+          "oklch(37.9% 0.005 48.5)",
+          "oklch(49.3% 0.006 48.5)",
+          "oklch(60.7% 0.006 48.5)",
+          "oklch(72.1% 0.005 48.5)",
+          "oklch(83.6% 0.003 48.5)",
+          "oklch(95.0% 0.002 48.5)"
+        ]
+      },
+      "light-fg2": {
+        "role": "neutral",
+        "displayName": "Parchment Dim (light theme)",
+        "canonical": "#504945",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 51.9)",
+          "oklch(26.4% 0.005 51.9)",
+          "oklch(37.9% 0.008 51.9)",
+          "oklch(49.3% 0.011 51.9)",
+          "oklch(60.7% 0.011 51.9)",
+          "oklch(72.1% 0.008 51.9)",
+          "oklch(83.6% 0.005 51.9)",
+          "oklch(95.0% 0.003 51.9)"
+        ]
+      },
+      "light-fg3": {
+        "role": "neutral",
+        "displayName": "Faded Parchment (light theme)",
+        "canonical": "#665c54",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 61.0)",
+          "oklch(26.4% 0.007 61.0)",
+          "oklch(37.9% 0.013 61.0)",
+          "oklch(49.3% 0.018 61.0)",
+          "oklch(60.7% 0.018 61.0)",
+          "oklch(72.1% 0.013 61.0)",
+          "oklch(83.6% 0.007 61.0)",
+          "oklch(95.0% 0.005 61.0)"
+        ]
+      },
+      "light-fg4": {
+        "role": "neutral",
+        "displayName": "Faded Parchment Dim (light theme)",
+        "canonical": "#7c6f64",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 62.6)",
+          "oklch(26.4% 0.010 62.6)",
+          "oklch(37.9% 0.016 62.6)",
+          "oklch(49.3% 0.023 62.6)",
+          "oklch(60.7% 0.023 62.6)",
+          "oklch(72.1% 0.016 62.6)",
+          "oklch(83.6% 0.010 62.6)",
+          "oklch(95.0% 0.006 62.6)"
+        ]
+      },
+      "light-red": {
+        "role": "tertiary",
+        "displayName": "Category Red (light theme)",
+        "canonical": "#9d0006",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 28.3)",
+          "oklch(26.4% 0.073 28.3)",
+          "oklch(37.9% 0.125 28.3)",
+          "oklch(49.3% 0.176 28.3)",
+          "oklch(60.7% 0.176 28.3)",
+          "oklch(72.1% 0.125 28.3)",
+          "oklch(83.6% 0.073 28.3)",
+          "oklch(95.0% 0.045 28.3)"
+        ]
+      },
+      "light-green": {
+        "role": "secondary",
+        "displayName": "Prompt Green (light theme)",
+        "canonical": "#79740e",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 106.5)",
+          "oklch(26.4% 0.046 106.5)",
+          "oklch(37.9% 0.078 106.5)",
+          "oklch(49.3% 0.110 106.5)",
+          "oklch(60.7% 0.110 106.5)",
+          "oklch(72.1% 0.078 106.5)",
+          "oklch(83.6% 0.046 106.5)",
+          "oklch(95.0% 0.028 106.5)"
+        ]
+      },
+      "light-yellow": {
+        "role": "primary",
+        "displayName": "Lamp Yellow (light theme)",
+        "canonical": "#b57614",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 70.7)",
+          "oklch(26.4% 0.052 70.7)",
+          "oklch(37.9% 0.089 70.7)",
+          "oklch(49.3% 0.125 70.7)",
+          "oklch(60.7% 0.125 70.7)",
+          "oklch(72.1% 0.089 70.7)",
+          "oklch(83.6% 0.052 70.7)",
+          "oklch(95.0% 0.032 70.7)"
+        ]
+      },
+      "light-blue": {
+        "role": "tertiary",
+        "displayName": "Category Blue (light theme)",
+        "canonical": "#076678",
+        "tonalRamp": [
+          "oklch(15.0% 0.020 215.8)",
+          "oklch(26.4% 0.034 215.8)",
+          "oklch(37.9% 0.057 215.8)",
+          "oklch(49.3% 0.080 215.8)",
+          "oklch(60.7% 0.080 215.8)",
+          "oklch(72.1% 0.057 215.8)",
+          "oklch(83.6% 0.034 215.8)",
+          "oklch(95.0% 0.020 215.8)"
+        ]
+      },
+      "light-purple": {
+        "role": "tertiary",
+        "displayName": "Category Purple (light theme)",
+        "canonical": "#8f3f71",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 344.3)",
+          "oklch(26.4% 0.051 344.3)",
+          "oklch(37.9% 0.087 344.3)",
+          "oklch(49.3% 0.122 344.3)",
+          "oklch(60.7% 0.122 344.3)",
+          "oklch(72.1% 0.087 344.3)",
+          "oklch(83.6% 0.051 344.3)",
+          "oklch(95.0% 0.031 344.3)"
+        ]
+      },
+      "light-aqua": {
+        "role": "tertiary",
+        "displayName": "Sage Aqua (light theme)",
+        "canonical": "#427b58",
+        "tonalRamp": [
+          "oklch(15.0% 0.021 155.4)",
+          "oklch(26.4% 0.034 155.4)",
+          "oklch(37.9% 0.057 155.4)",
+          "oklch(49.3% 0.081 155.4)",
+          "oklch(60.7% 0.081 155.4)",
+          "oklch(72.1% 0.057 155.4)",
+          "oklch(83.6% 0.034 155.4)",
+          "oklch(95.0% 0.021 155.4)"
+        ]
+      },
+      "light-orange": {
+        "role": "primary",
+        "displayName": "Ember Orange (light theme)",
+        "canonical": "#af3a03",
+        "tonalRamp": [
+          "oklch(15.0% 0.040 39.3)",
+          "oklch(26.4% 0.066 39.3)",
+          "oklch(37.9% 0.113 39.3)",
+          "oklch(49.3% 0.159 39.3)",
+          "oklch(60.7% 0.159 39.3)",
+          "oklch(72.1% 0.113 39.3)",
+          "oklch(83.6% 0.066 39.3)",
+          "oklch(95.0% 0.040 39.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero. Used once per page."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "The typed title line under the hero name."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Job titles and project names."
+      },
+      "body-lead": {
+        "displayName": "Body lead",
+        "purpose": "The about paragraphs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card descriptions, highlights, log text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section command headings, nav links, dates, periods, tabs."
+      },
+      "label-small": {
+        "displayName": "Label small",
+        "purpose": "Tech-stack chips and project periods."
+      }
+    },
+    "shadows": [
+      {
+        "name": "timeline-pulse",
+        "value": "0 0 0 8px transparent (animated from 0 0 0 0 var(--color-accent))",
+        "purpose": "Pulsing ring on experience timeline dots. The only shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade-in",
+        "value": "opacity 0.6s ease, transform 0.6s ease (translateY 20px to 0)",
+        "purpose": "Entrance of blocks on scroll, staggered 50 to 100ms."
+      },
+      {
+        "name": "color-change",
+        "value": "color/border-color/background-color 0.2s ease",
+        "purpose": "Hover and focus state changes."
+      },
+      {
+        "name": "theme-switch",
+        "value": "background-color 0.3s ease, color 0.3s ease",
+        "purpose": "Body colors when toggling dark and light."
+      },
+      {
+        "name": "nav-underline",
+        "value": "width 0.3s ease",
+        "purpose": "Orange underline growing under nav links on hover."
+      },
+      {
+        "name": "cursor-blink",
+        "value": "step blink, 1s",
+        "purpose": "Blinking _ cursor after the hero prompt."
+      },
+      {
+        "name": "timeline-pulse",
+        "value": "2s ease-in-out infinite",
+        "purpose": "Experience timeline dots. All motion is disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid orange call to action, used once in the hero (Get in Touch).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Get in Touch</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--gb-orange); color: var(--gb-bg0); font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 500; border-radius: 8px; text-decoration: none; transition: background-color 0.2s; } .ds-btn-primary:hover { background: var(--gb-yellow); color: var(--gb-bg0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--gb-orange); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action next to the primary button (GitHub).",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border: 1px solid var(--gb-bg2); color: var(--gb-fg1); font-family: ui-sans-serif, system-ui, sans-serif; border-radius: 8px; text-decoration: none; transition: border-color 0.2s; } .ds-btn-ghost:hover { border-color: var(--gb-orange); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--gb-orange); outline-offset: 2px; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "section-heading",
+      "description": "Small green mono command line that opens every section.",
+      "html": "<h2 class=\"ds-section-heading\">&gt; cogitator.projects</h2>",
+      "css": ".ds-section-heading { margin: 0; font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; font-weight: 400; color: var(--gb-green); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Lowercase mono links with an orange underline that grows on hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\">bf<span>.</span></a><a class=\"ds-nav-link\" href=\"#\">about</a><a class=\"ds-nav-link\" href=\"#\">experience</a><a class=\"ds-nav-link\" href=\"#\">log</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; padding: 16px 24px; background: color-mix(in srgb, var(--gb-bg0) 80%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gb-bg2); font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; } .ds-nav-logo { margin-right: auto; font-size: 1.125rem; font-weight: 600; color: var(--gb-fg1); text-decoration: none; } .ds-nav-logo span { color: var(--gb-green); } .ds-nav-link { position: relative; color: var(--gb-fg3); text-decoration: none; transition: color 0.2s; } .ds-nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--gb-orange); transition: width 0.3s ease; } .ds-nav-link:hover { color: var(--gb-orange); } .ds-nav-link:hover::after { width: 100%; } .ds-nav-link:focus-visible { outline: 2px solid var(--gb-orange); outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Tech Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static mono tag for a tech stack item.",
+      "html": "<span class=\"ds-chip\">PostgreSQL</span>",
+      "css": ".ds-chip { display: inline-block; padding: 4px 8px; font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.75rem; color: var(--gb-aqua); background: var(--gb-bg0); border: 1px solid var(--gb-bg2); border-radius: 4px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat bordered card with title, aqua subtitle, impact box, and chips; border and title turn orange on hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><div><h3 class=\"ds-card-title\">BAM ONE</h3><p class=\"ds-card-sub\">Enterprise Risk Analytics Platform</p></div><span class=\"ds-card-period\">2023 – 2026</span></div><p class=\"ds-card-text\">Unified risk infrastructure for funds, insurance funds, and mandates.</p><div class=\"ds-card-impact\"><span>&gt; impact:</span> monthly to daily risk monitoring</div><span class=\"ds-card-chip\">Trino</span><span class=\"ds-card-chip\">Iceberg</span></article>",
+      "css": ".ds-card { max-width: 28rem; padding: 24px; background: var(--gb-bg0-h); border: 1px solid var(--gb-bg2); border-radius: 8px; font-family: ui-sans-serif, system-ui, sans-serif; transition: border-color 0.2s; } .ds-card:hover { border-color: var(--gb-orange); } .ds-card:hover .ds-card-title { color: var(--gb-orange); } .ds-card-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; } .ds-card-title { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--gb-fg1); transition: color 0.2s; } .ds-card-sub { margin: 0; font-size: 0.875rem; color: var(--gb-aqua); } .ds-card-period { font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.75rem; color: var(--gb-fg3); white-space: nowrap; } .ds-card-text { margin: 0 0 16px; font-size: 0.875rem; line-height: 1.625; color: var(--gb-fg3); } .ds-card-impact { margin-bottom: 16px; padding: 12px; font-size: 0.875rem; color: var(--gb-fg3); background: var(--gb-bg0); border: 1px solid var(--gb-bg2); border-radius: 4px; } .ds-card-impact span { font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; color: var(--gb-green); } .ds-card-chip { display: inline-block; margin-right: 8px; padding: 4px 8px; font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.75rem; color: var(--gb-aqua); background: var(--gb-bg0); border: 1px solid var(--gb-bg2); border-radius: 4px; }"
+    },
+    {
+      "name": "Command Tabs",
+      "kind": "custom",
+      "description": "Mono flag tabs beside a section heading; the active tab is orange with a 2px underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">--work</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">--personal</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 8px; font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; } .ds-tab { padding: 4px 8px; font: inherit; color: var(--gb-fg3); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.2s; } .ds-tab:hover { color: var(--gb-orange); } .ds-tab[aria-selected='true'] { color: var(--gb-orange); border-bottom-color: var(--gb-orange); } .ds-tab:focus-visible { outline: 2px solid var(--gb-orange); outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Log Entry",
+      "kind": "custom",
+      "description": "Left-ruled log line with an orange mono date; the rule turns orange on hover.",
+      "html": "<article class=\"ds-log\"><time class=\"ds-log-date\">2026-11-10</time><p class=\"ds-log-text\">Got the CQF today, it's official.</p></article>",
+      "css": ".ds-log { display: flex; gap: 12px; padding: 8px 0 8px 16px; border-left: 2px solid var(--gb-bg2); transition: border-color 0.2s; } .ds-log:hover { border-left-color: var(--gb-orange); } .ds-log-date { flex-shrink: 0; font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; color: var(--gb-orange); } .ds-log-text { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.625; color: var(--gb-fg3); }"
+    },
+    {
+      "name": "Experience Timeline Item",
+      "kind": "custom",
+      "description": "Vertical rule with a pulsing orange dot and a flat role card.",
+      "html": "<div class=\"ds-tl\"><span class=\"ds-tl-dot\"></span><div class=\"ds-tl-card\"><h3>Head of Investment Performance and Risk Controlling</h3><p class=\"ds-tl-co\">Basler Kantonalbank (BLKB)</p><span class=\"ds-tl-period\">August 2026 – Present</span><ul><li>Build the investment risk framework and the analytics stack behind it</li></ul></div></div>",
+      "css": ".ds-tl { position: relative; padding-left: 32px; border-left: 2px solid var(--gb-bg2); font-family: ui-sans-serif, system-ui, sans-serif; transition: border-color 0.2s; } .ds-tl:hover { border-left-color: var(--gb-orange); } .ds-tl-dot { position: absolute; left: -9px; top: 0; width: 16px; height: 16px; box-sizing: border-box; border-radius: 9999px; background: var(--gb-orange); border: 4px solid var(--gb-bg0-h); animation: ds-pulse 2s ease-in-out infinite; } @keyframes ds-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--gb-orange); } 50% { box-shadow: 0 0 0 8px transparent; } } @media (prefers-reduced-motion: reduce) { .ds-tl-dot { animation: none; } } .ds-tl-card { padding: 24px; background: var(--gb-bg0); border: 1px solid var(--gb-bg2); border-radius: 8px; transition: border-color 0.2s; } .ds-tl-card:hover { border-color: var(--gb-orange); } .ds-tl-card h3 { margin: 0; font-size: 1.125rem; font-weight: 600; color: var(--gb-fg1); } .ds-tl-co { margin: 0; font-weight: 500; color: var(--gb-orange); } .ds-tl-period { font-family: 'Hack Nerd Font', Hack, ui-monospace, monospace; font-size: 0.875rem; color: var(--gb-green); } .ds-tl-card ul { margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.625; color: var(--gb-fg3); } .ds-tl-card li::before { content: '\\25B9'; margin-right: 12px; color: var(--gb-aqua); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Risk Terminal",
+    "overview": "The site reads like a well-kept terminal session on a warm Gruvbox background. Every section opens with a command (`> cogitator.about`, `> log.latest`) and the content below is its output. The terminal is a frame, not a costume: names, job titles, and prose are set in a plain system sans so they read like a document, while the monospace is kept for what a machine would print, such as prompts, dates, tags, and periods.\n\nThe mood is calm and precise. Color labels things instead of decorating them, surfaces are flat, and motion stays out of the way. Density is moderate: a single centered column, generous section spacing, and compact cards that hold real detail (impact lines, tech stacks, highlights) without crowding.\n\nDark is the default and the main design target. Light mode is a full equal: every token has a Gruvbox light value, and components use palette names, never raw colors, so both themes come from the same markup.",
+    "keyCharacteristics": [
+      "Gruvbox medium contrast, dark default, light toggle; accents are the \"bright\" set in dark and the \"faded\" set in light.",
+      "Green monospace command lines as section headings, never large display headings.",
+      "Orange as the single interactive accent.",
+      "Flat surfaces; depth from tone and 1px borders.",
+      "System sans for human text, Hack Nerd Font for machine text.",
+      "Quiet motion: fade-in on scroll, 200ms color changes, a blinking cursor in the hero."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Orange is the only color that means \"you can act on this\". Green is for prompts, aqua for secondary labels, and the remaining accents only tag skill categories.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Themes Rule",
+        "body": "Components use palette names (`text-fg3`, `border-bg2`, `bg-accent`), never hex values or Tailwind's default palette, which the theme disables. A name maps to a different value per theme, so a color written as a hex breaks the light theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Machine Text Rule",
+        "body": "Monospace is for what a terminal would print: commands, flags (`--work`, `--personal`), dates, periods, tags, and `> link` actions. Names, titles, and sentences stay in sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Small Command Rule",
+        "body": "Section headings are small (0.875rem) green mono lines starting with `> `, in a `namespace.section` form (`cogitator.skills`, `log.recent --limit 15`). Hierarchy comes from spacing and the content below, not from heading size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "Surfaces never lift. Hover turns a border orange; it does not add a shadow, scale, or move the element.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Gentle Corner Rule",
+        "body": "Corners are 4px or 8px. No sharp-cornered panels and no pill shapes.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do open every new section with a green mono `> namespace.section` heading at 0.875rem.",
+      "Do use palette names (`text-fg3`, `bg-bg0-h`, `border-bg2`, `text-accent`) so both themes work from one class list.",
+      "Do keep orange for things you can act on, and turn borders orange on hover (200ms) instead of adding shadows.",
+      "Do put dates, periods, tags, and flags in Hack Nerd Font, and names, titles, and sentences in the system sans.",
+      "Do add `fade-in` to new blocks with a 50 to 100ms stagger, and make sure they read correctly with motion reduced.",
+      "Do check every change in both the dark and light themes."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, glassmorphism beyond the header, or hover lifts and scales.",
+      "Don't introduce colors outside the Gruvbox palette, or use Tailwind's default palette.",
+      "Don't use the category accents (red, blue, purple, yellow) for interaction or emphasis outside the skill categories.",
+      "Don't set prose or long text in monospace, or section headings in large display type.",
+      "Don't use corners other than 4px, 8px, or full circles for dots.",
+      "Don't add web fonts or third-party scripts; new origins need CSP changes in both `astro.config.mjs` and `nginx.conf`."
+    ]
+  }
+}
