@@ -17,7 +17,7 @@ Hiring managers and recruiters in Swiss finance second. Benjamin is not job hunt
 A personal site and public profile for Benjamin Fink, Head of Investment Performance and Risk Controlling at BLKB. It has two parts:
 
 - A single-page profile (`/`): about, skills, experience, projects, personal projects, education, certifications, and a preview of the latest log entries.
-- A dev log (`/log`, `/log/archive`, RSS): short dated entries on study (CQF, ARPM), side projects, work transitions, and life around them.
+- A dev log (`/log`, `/log/archive`, RSS): short dated entries on study (CQF), side projects, work transitions, and life around them.
 
 Success means a peer finds the log worth following, and a hiring manager leaves with a clear picture of the experience and the claim below.
 
@@ -48,7 +48,7 @@ Risk professional and builder in one person. He designs risk frameworks and also
 
 - Role history, projects, and impact statements in `src/data/resume.ts`, including FINMA's praise of BAM ONE and the move from monthly to daily risk monitoring.
 - Two live personal demos: SAMRisk (https://samrisk.cerberusrisk.io/) and CerberusRisk (https://app.cerberusrisk.io/, source on GitHub).
-- Certifications: CQF completed November 2026; ARPM in progress, expected 2027.
+- Certifications: CQF completed November 2026. No other certification is listed.
 - The log in `src/content/log/`, from January 2026 on.
 - No testimonials, client logos, or press beyond the FINMA mention. Don't invent them.
 
