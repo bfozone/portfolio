@@ -41,7 +41,7 @@ const years = Object.keys(logsByYear)
       {
         years.map((year) => (
           <section class="mb-12">
-            <h2 class="fade-in font-mono text-lg text-accent mb-6">{year}</h2>
+            <h2 class="fade-in font-mono text-lg text-fg1 mb-6">{year}</h2>
             <div class="space-y-6">
               {logsByYear[year].map(async (entry, index) => {
                 const { Content } = await render(entry);
@@ -60,7 +60,8 @@ const years = Object.keys(logsByYear)
                       {entry.data.tags && (
                         <div class="flex gap-2">
                           {entry.data.tags.map((tag: string) => (
-                            <span class="font-mono text-xs text-fg3 bg-bg1 px-2 py-0.5 rounded">
+                            <span class="font-mono text-xs text-fg3">
+                              <span aria-hidden="true">#</span>
                               {tag}
                             </span>
                           ))}

@@ -48,7 +48,8 @@ const hasMore = sortedLogs.length > RECENT_LIMIT;
                   {entry.data.tags && (
                     <div class="flex gap-2">
                       {entry.data.tags.map((tag: string) => (
-                        <span class="font-mono text-xs text-fg3 bg-bg1 px-2 py-0.5 rounded">
+                        <span class="font-mono text-xs text-fg3">
+                          <span aria-hidden="true">#</span>
                           {tag}
                         </span>
                       ))}

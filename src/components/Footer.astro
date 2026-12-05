@@ -13,8 +13,8 @@ import { personal, additional } from "../data/resume";
         <div class="space-y-2">
           {
             additional.languages.map((lang) => (
-              <div class="flex items-center justify-between">
-                <span class="text-fg1">{lang.name}</span>
+              <div class="flex items-baseline gap-4">
+                <span class="w-24 text-fg1">{lang.name}</span>
                 <span class="font-mono text-sm text-fg3">{lang.level}</span>
               </div>
             ))

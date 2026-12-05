@@ -1,5 +1,8 @@
 ---
 import { experience } from "../data/resume";
+
+// Only the current role ("Present") gets the pulsing timeline-dot class;
+// see .timeline-dot in global.css.
 ---
 
 <section id="experience" class="py-20 bg-bg0-h">
@@ -17,13 +20,18 @@ import { experience } from "../data/resume";
             class="fade-in relative pl-5 sm:pl-8 border-l-2 border-bg2 hover:border-accent transition-colors duration-200"
             style={`--fade-delay: ${Math.min(index, 4) * 100}ms`}
           >
-            <div class="timeline-dot absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-accent border-4 border-bg0-h" />
+            <div
+              class:list={[
+                "absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-accent border-4 border-bg0-h",
+                job.period.includes("Present") && "timeline-dot",
+              ]}
+            />
 
             <div class="bg-bg0 border border-bg2 rounded-lg p-4 sm:p-6 hover:border-accent transition-colors duration-200">
               <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-lg font-semibold text-fg1">{job.title}</h3>
-                  <p class="text-accent font-medium">
+                  <p class="text-fg2 font-medium">
                     {job.company}
                     <span class="text-fg3"> · {job.location}</span>
                   </p>

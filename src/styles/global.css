@@ -227,19 +227,22 @@ body {
   }
 }
 
-/* Timeline dot pulse animation */
-@keyframes pulse {
-  0%,
-  100% {
+/* The current role's timeline dot sends out an orange ring twice when it
+   comes into view (on load without JavaScript), then rests: short enough to
+   need no pause control (WCAG 2.2.2). Not named "pulse", which is
+   Tailwind's own keyframes and would replace these. */
+@keyframes timeline-pulse {
+  from {
     box-shadow: 0 0 0 0 var(--color-accent);
   }
-  50% {
+  to {
     box-shadow: 0 0 0 8px transparent;
   }
 }
 
-.timeline-dot {
-  animation: pulse 2s ease-in-out infinite;
+.fade-in.visible .timeline-dot,
+html:not(.js) .timeline-dot {
+  animation: timeline-pulse 2s ease-out 2;
 }
 
 /* Nav underline animation */

@@ -2,7 +2,7 @@
 import { personal } from "../data/resume";
 ---
 
-<section class="pt-32 pb-16">
+<section class="pt-32 pb-8">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 w-full">
     <div class="fade-in">
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-fg1 mb-4">
@@ -74,8 +74,10 @@ import { personal } from "../data/resume";
       opacity: 0;
     }
   }
+  /* Five blinks, then a steady cursor: motion that stops within five
+     seconds needs no pause control (WCAG 2.2.2). */
   .animate-blink {
-    animation: blink 1s infinite;
+    animation: blink 1s 5;
   }
 </style>
 
