@@ -28,3 +28,7 @@ npm-debug.log*
 
 # Personal documents
 *.pdf
+
+# Playwright
+playwright-report/
+test-results/
