@@ -2,8 +2,8 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import FooterMinimal from "../../components/FooterMinimal.astro";
-import { render } from "astro:content";
-import { formatDate, getSortedLogs } from "../../lib/log";
+import LogEntry from "../../components/LogEntry.astro";
+import { getSortedLogs } from "../../lib/log";
 
 const sortedLogs = await getSortedLogs();
 
@@ -41,37 +41,9 @@ const years = Object.keys(logsByYear)
         <section class="mb-12">
           <h2 class="fade-in font-mono text-lg text-fg1 mb-6">{year}</h2>
           <div class="space-y-6">
-            {logsByYear[year].map(async (entry, index) => {
-              const { Content } = await render(entry);
-              return (
-                <article
-                  id={entry.id}
-                  class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
-                  style={`--fade-delay: ${Math.min(index, 4) * 50}ms`}
-                >
-                  <div class="flex items-center gap-3 mb-2">
-                    <a href={`#${entry.id}`} class="font-mono text-sm">
-                      <time datetime={entry.data.date.toISOString()}>
-                        {formatDate(entry.data.date)}
-                      </time>
-                    </a>
-                    {entry.data.tags && (
-                      <div class="flex gap-2">
-                        {entry.data.tags.map((tag: string) => (
-                          <span class="font-mono text-xs text-fg3">
-                            <span aria-hidden="true">#</span>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <div class="text-fg1 leading-relaxed sm:text-justify">
-                    <Content />
-                  </div>
-                </article>
-              );
-            })}
+            {logsByYear[year].map((entry, index) => (
+              <LogEntry entry={entry} index={index} archive />
+            ))}
           </div>
         </section>
       ))}
