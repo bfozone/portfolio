@@ -115,7 +115,9 @@
    header; it is the only offset, so don't add scroll-margin on top of it. */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  --header-height: calc(4.25rem + 3px);
+  scroll-padding-top: calc(var(--header-height) + 0.5625rem);
+  overflow-wrap: anywhere;
 }
 
 body {
@@ -162,12 +164,7 @@ body {
   color: var(--color-on-accent);
 }
 
-/* Fade-in on scroll. Content is visible by default; it only starts hidden
-   once the head script has added the js class, so the page still reads
-   without JavaScript. A deep-linked entry (:target) shows at once.
-   The transition also lists the colors, because this unlayered rule beats
-   Tailwind's transition-colors utility on the same element; the stagger
-   (--fade-delay, set inline) applies to the fade only, not to hover. */
+/* Only off-screen blocks observed by the reveal script start transparent. */
 .fade-in {
   transition:
     opacity 0.6s ease var(--fade-delay, 0ms),
@@ -177,9 +174,14 @@ body {
     border-color 0.2s ease;
 }
 
-.js .fade-in:not(.visible, :target) {
+.fade-in.reveal-pending:not(:focus-within, :target) {
   opacity: 0;
   transform: translateY(20px);
+}
+
+.fade-in:focus-within,
+.fade-in:target {
+  transition: none;
 }
 
 /* !important so this also beats the component-scoped animations (Hero cursor) */
@@ -193,7 +195,7 @@ body {
     animation: none !important;
     transition: none !important;
   }
-  .js .fade-in:not(.visible, :target) {
+  .fade-in.reveal-pending:not(:focus-within, :target) {
     opacity: 1;
     transform: none;
   }
@@ -240,8 +242,7 @@ body {
   }
 }
 
-.fade-in.visible .timeline-dot,
-html:not(.js) .timeline-dot {
+.fade-in:not(.reveal-pending) .timeline-dot {
   animation: timeline-pulse 2s ease-out 2;
 }
 
@@ -352,22 +353,33 @@ button:focus-visible {
     transform: none !important;
   }
 
-  .skill-content {
-    max-height: none !important;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .projects-content.hidden {
+  .projects-content.hidden,
+  .project-label {
     display: block !important;
-    margin-top: 1.5rem;
   }
 
   article,
   li,
-  .group,
+  #projects-personal,
+  .projects-content > .grid > div,
+  .experience-entry,
   .skill-accordion {
     break-inside: avoid;
   }
 
+  #projects {
+    break-before: page;
+    padding-top: 1.5rem;
+  }
+
+  .project-label,
   h2 {
     break-after: avoid;
   }

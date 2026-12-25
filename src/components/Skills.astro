@@ -40,8 +40,9 @@ const columns = [entries.slice(0, half), entries.slice(half)];
               >
                 <h3>
                   <button
-                    class="skill-toggle w-full flex items-center justify-between px-6 py-4 cursor-pointer"
+                    class="skill-toggle w-full flex items-center justify-between px-6 py-4 enabled:cursor-pointer"
                     type="button"
+                    disabled
                     aria-expanded="true"
                     aria-controls={`skill-content-${globalIdx}`}
                   >
@@ -64,8 +65,8 @@ const columns = [entries.slice(0, half), entries.slice(half)];
                   </button>
                 </h3>
                 <div id={`skill-content-${globalIdx}`} class="skill-content">
-                  <div class="px-6 pb-4">
-                    <p class="text-sm text-fg3 leading-relaxed sm:text-justify sm:hyphens-auto">
+                  <div class="overflow-hidden">
+                    <p class="px-6 pb-4 text-sm text-fg3 leading-relaxed sm:text-justify sm:hyphens-auto">
                       {text}
                     </p>
                   </div>
@@ -80,19 +81,27 @@ const columns = [entries.slice(0, half), entries.slice(half)];
 </section>
 
 <style>
-  /* The HTML ships every panel open, so the skills read without JavaScript;
-     the panels only collapse when the script will be there to open them. */
-  :global(.js) .skill-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease;
+  /* Only collapse a panel once the corresponding button is ready. */
+  .skill-content {
+    display: grid;
+    grid-template-rows: 1fr;
   }
 
-  :global(html:not(.js)) .skill-chevron {
+  .skill-content.animate {
+    transition: grid-template-rows 0.2s ease;
+  }
+
+  @media screen {
+    .skill-content[inert] {
+      grid-template-rows: 0fr;
+    }
+  }
+
+  .skill-toggle:disabled .skill-chevron {
     display: none;
   }
 
-  .skill-accordion.open .skill-chevron {
+  .skill-toggle[aria-expanded="true"] .skill-chevron {
     transform: rotate(180deg);
   }
 
@@ -109,49 +118,24 @@ const columns = [entries.slice(0, half), entries.slice(half)];
 </style>
 
 <script>
-  const reducedMotion = () =>
-    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document
+    .querySelectorAll<HTMLButtonElement>(".skill-toggle")
+    .forEach((button) => {
+      const panel = document.getElementById(
+        button.getAttribute("aria-controls")!,
+      );
+      if (!panel) return;
 
-  document.querySelectorAll(".skill-toggle").forEach((btn) => {
-    const accordion = btn.closest(".skill-accordion");
-    const content = accordion?.querySelector(
-      ".skill-content",
-    ) as HTMLElement | null;
-    if (!accordion || !content) return;
+      const setOpen = (open: boolean) => {
+        panel.inert = !open;
+        button.setAttribute("aria-expanded", String(open));
+      };
 
-    // Start closed. max-height:0 only hides visually; inert also hides the
-    // text from screen readers and the Tab order.
-    btn.setAttribute("aria-expanded", "false");
-    content.inert = true;
-
-    // Once a panel has opened, drop the fixed height, so its text never
-    // clips after a resize, a rotation, or a larger text size.
-    function releaseHeight(event: TransitionEvent) {
-      if (event.target !== content || event.propertyName !== "max-height") {
-        return;
-      }
-      content!.removeEventListener("transitionend", releaseHeight);
-      if (accordion!.classList.contains("open")) {
-        content!.style.maxHeight = "none";
-      }
-    }
-
-    btn.addEventListener("click", () => {
-      const open = accordion.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-      content.inert = !open;
-      // Animate from the panel's current height in both directions.
-      content.style.maxHeight = content.scrollHeight + "px";
-      if (open) {
-        if (reducedMotion()) {
-          content.style.maxHeight = "none";
-        } else {
-          content.addEventListener("transitionend", releaseHeight);
-        }
-      } else {
-        void content.offsetHeight; // apply the start height before closing
-        content.style.maxHeight = "";
-      }
+      button.addEventListener("click", () => {
+        panel.classList.add("animate");
+        setOpen(panel.inert);
+      });
+      setOpen(false);
+      button.disabled = false;
     });
-  });
 </script>

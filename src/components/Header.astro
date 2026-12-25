@@ -3,7 +3,17 @@ import ThemeToggle from "./ThemeToggle.astro";
 import { personal } from "../data/resume";
 
 // Marks "log" as the current page in both navs on /log and /log/archive.
-const onLog = Astro.url.pathname.startsWith("/log");
+const links = [
+  { href: "/#about", label: "about" },
+  { href: "/#experience", label: "experience" },
+  { href: "/#projects", label: "projects" },
+  { href: "/#education", label: "education" },
+  {
+    href: "/log/",
+    label: "log",
+    current: Astro.url.pathname.startsWith("/log"),
+  },
+];
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-bg0/80 backdrop-blur-md border-b border-bg2">
@@ -14,44 +24,22 @@ const onLog = Astro.url.pathname.startsWith("/log");
     <a
       href="/"
       class="font-mono text-lg text-fg1 hover:text-accent"
-      aria-label="Benjamin Fink, home"
+      aria-label="bf. · Benjamin Fink, home"
     >
       bf<span class="text-green">.</span>
     </a>
 
     <div class="flex items-center gap-6">
       <div class="hidden sm:flex items-center gap-6 font-mono text-sm">
-        <a
-          href="/#about"
-          class="nav-link text-fg3 hover:text-accent transition-colors"
-        >
-          about
-        </a>
-        <a
-          href="/#experience"
-          class="nav-link text-fg3 hover:text-accent transition-colors"
-        >
-          experience
-        </a>
-        <a
-          href="/#projects"
-          class="nav-link text-fg3 hover:text-accent transition-colors"
-        >
-          projects
-        </a>
-        <a
-          href="/#education"
-          class="nav-link text-fg3 hover:text-accent transition-colors"
-        >
-          education
-        </a>
-        <a
-          href="/log/"
-          class="nav-link text-fg3 hover:text-accent transition-colors"
-          aria-current={onLog ? "page" : undefined}
-        >
-          log
-        </a>
+        {links.map(({ href, label, current }) => (
+          <a
+            href={href}
+            class="nav-link text-fg3 hover:text-accent transition-colors"
+            aria-current={current ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))}
       </div>
 
       <!-- p-2 -m-2 grows each icon's tap target to 36-40px without moving it -->
@@ -60,7 +48,7 @@ const onLog = Astro.url.pathname.startsWith("/log");
           href={personal.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2 -m-2 text-fg3 hover:text-accent transition-colors"
+          class="max-[15rem]:hidden p-2 -m-2 text-fg3 hover:text-accent transition-colors"
           aria-label="GitHub"
         >
           <svg
@@ -80,7 +68,7 @@ const onLog = Astro.url.pathname.startsWith("/log");
           href={personal.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2 -m-2 text-fg3 hover:text-accent transition-colors"
+          class="max-[15rem]:hidden p-2 -m-2 text-fg3 hover:text-accent transition-colors"
           aria-label="LinkedIn"
         >
           <svg
@@ -97,6 +85,7 @@ const onLog = Astro.url.pathname.startsWith("/log");
         <!-- Mobile menu button -->
         <button
           id="mobile-menu-btn"
+          hidden
           class="sm:hidden p-2 -m-2 text-fg3 hover:text-accent transition-colors"
           aria-label="Toggle menu"
           aria-expanded="false"
@@ -136,57 +125,73 @@ const onLog = Astro.url.pathname.startsWith("/log");
   </nav>
 </header>
 
-<!-- Mobile menu overlay - outside header to avoid backdrop-blur inheritance -->
-<div
-  id="mobile-menu"
-  class="sm:hidden fixed inset-0 z-40 bg-bg0-h transform translate-x-full transition-transform duration-300 ease-in-out"
-  inert
->
-  <nav
-    class="flex flex-col items-center justify-center h-full gap-8 font-mono text-lg"
-    aria-label="Mobile"
-  >
-    <a
-      href="/#about"
-      class="mobile-nav-link text-fg1 hover:text-accent transition-colors"
-    >
-      about
-    </a>
-    <a
-      href="/#experience"
-      class="mobile-nav-link text-fg1 hover:text-accent transition-colors"
-    >
-      experience
-    </a>
-    <a
-      href="/#projects"
-      class="mobile-nav-link text-fg1 hover:text-accent transition-colors"
-    >
-      projects
-    </a>
-    <a
-      href="/#education"
-      class="mobile-nav-link text-fg1 hover:text-accent transition-colors"
-    >
-      education
-    </a>
-    <a
-      href="/log/"
-      class="mobile-nav-link text-fg1 hover:text-accent transition-colors"
-      aria-current={onLog ? "page" : undefined}
-    >
-      log
-    </a>
+<!-- A normal row of links until the overlay controls are ready. -->
+<div id="mobile-menu" class="sm:hidden">
+  <nav class="flex items-center justify-center font-mono" aria-label="Mobile">
+    {links.map(({ href, label, current }) => (
+      <a
+        href={href}
+        class="mobile-nav-link text-fg1 hover:text-accent transition-colors"
+        aria-current={current ? "page" : undefined}
+      >
+        {label}
+      </a>
+    ))}
+    <div class="hidden max-[15rem]:flex flex-wrap justify-center gap-4 text-sm">
+      <a href={personal.github} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+    </div>
   </nav>
 </div>
 
+<style>
+  #mobile-menu:not([data-ready]) nav {
+    padding: calc(var(--header-height) + 1rem) 1rem 0;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  #mobile-menu[data-ready] {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 40;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--gb-bg0-h);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  #mobile-menu[inert] {
+    transform: translateX(100%);
+  }
+
+  #mobile-menu[data-ready] nav {
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+    gap: 2rem;
+    font-size: 1.125rem;
+  }
+
+  @media (max-height: 23rem) {
+    #mobile-menu[data-ready] nav {
+      padding-block: 0.75rem;
+      gap: 0.75rem;
+    }
+  }
+</style>
+
 <script>
-  const header = document.querySelector("header");
-  const menuBtn = document.getElementById("mobile-menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
-  const hamburgerIcon = menuBtn?.querySelector(".hamburger-icon");
-  const closeIcon = menuBtn?.querySelector(".close-icon");
-  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+  const header = document.querySelector("header")!;
+  const menuBtn = document.getElementById("mobile-menu-btn")!;
+  const mobileMenu = document.getElementById("mobile-menu")!;
+  const hamburgerIcon = menuBtn.querySelector(".hamburger-icon");
+  const closeIcon = menuBtn.querySelector(".close-icon");
+  const mobileNavLinks = mobileMenu.querySelectorAll("a");
   const focusableSelector =
     'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
   let lastFocusedElement: HTMLElement | null = null;
@@ -197,17 +202,11 @@ const onLog = Astro.url.pathname.startsWith("/log");
   const isVisible = (el: Element) => el.getClientRects().length > 0;
 
   function openMenu() {
-    // Start right under the header, measured rather than hard-coded so it
-    // stays correct whatever the header's contents, font, or zoom level.
-    if (header && mobileMenu) {
-      mobileMenu.style.top = `${header.getBoundingClientRect().bottom}px`;
-    }
-    mobileMenu?.classList.remove("translate-x-full");
-    mobileMenu?.classList.add("translate-x-0");
+    mobileMenu.scrollTop = 0;
     hamburgerIcon?.classList.add("hidden");
     closeIcon?.classList.remove("hidden");
-    menuBtn?.setAttribute("aria-expanded", "true");
-    mobileMenu?.removeAttribute("inert");
+    menuBtn.setAttribute("aria-expanded", "true");
+    mobileMenu.inert = false;
     coveredElements = Array.from(document.body.children).filter(
       (el) =>
         el !== header &&
@@ -221,18 +220,15 @@ const onLog = Astro.url.pathname.startsWith("/log");
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    const focusables = mobileMenu?.querySelectorAll(focusableSelector);
-    (focusables?.[0] as HTMLElement | undefined)?.focus();
+    mobileNavLinks[0]?.focus({ preventScroll: true });
   }
 
   function closeMenu() {
-    mobileMenu?.classList.add("translate-x-full");
-    mobileMenu?.classList.remove("translate-x-0");
     hamburgerIcon?.classList.remove("hidden");
     closeIcon?.classList.add("hidden");
-    menuBtn?.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-expanded", "false");
     // Off-screen is not hidden: inert keeps the links out of the Tab order.
-    mobileMenu?.setAttribute("inert", "");
+    mobileMenu.inert = true;
     coveredElements.forEach((el) => el.removeAttribute("inert"));
     coveredElements = [];
     document.body.style.overflow = "";
@@ -245,8 +241,7 @@ const onLog = Astro.url.pathname.startsWith("/log");
   }
 
   function toggleMenu() {
-    const isClosed = mobileMenu?.classList.contains("translate-x-full");
-    if (isClosed) {
+    if (mobileMenu.inert) {
       openMenu();
     } else {
       closeMenu();
@@ -254,7 +249,7 @@ const onLog = Astro.url.pathname.startsWith("/log");
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (!mobileMenu || mobileMenu.classList.contains("translate-x-full")) {
+    if (mobileMenu.inert) {
       return;
     }
 
@@ -270,7 +265,7 @@ const onLog = Astro.url.pathname.startsWith("/log");
 
     // Cycle through the header (which holds the close button) and the menu.
     const focusables = [
-      ...(header?.querySelectorAll(focusableSelector) ?? []),
+      ...header.querySelectorAll(focusableSelector),
       ...mobileMenu.querySelectorAll(focusableSelector),
     ].filter(isVisible) as HTMLElement[];
     if (focusables.length === 0) {
@@ -290,13 +285,13 @@ const onLog = Astro.url.pathname.startsWith("/log");
     }
   }
 
-  menuBtn?.addEventListener("click", toggleMenu);
+  menuBtn.addEventListener("click", toggleMenu);
   document.addEventListener("keydown", handleKeydown);
 
   // Widening past the sm breakpoint (rotating a tablet) hides the menu and
   // its button; close it so the page doesn't stay scroll-locked.
   matchMedia("(min-width: 40rem)").addEventListener("change", (event) => {
-    if (event.matches && !mobileMenu?.classList.contains("translate-x-full")) {
+    if (event.matches && !mobileMenu.inert) {
       closeMenu();
     }
   });
@@ -304,4 +299,17 @@ const onLog = Astro.url.pathname.startsWith("/log");
   mobileNavLinks.forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
+
+  mobileMenu.inert = true;
+  mobileMenu.dataset.ready = "";
+  menuBtn.hidden = false;
+
+  // Share the actual header height between fragment scrolling and the overlay.
+  const syncHeight = () =>
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${header.getBoundingClientRect().height}px`,
+    );
+  syncHeight();
+  new ResizeObserver(syncHeight).observe(header);
 </script>
