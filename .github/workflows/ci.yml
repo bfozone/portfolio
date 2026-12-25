@@ -33,5 +33,7 @@ jobs:
           docker build -t portfolio-test .
           container=$(docker run --rm -d -p 127.0.0.1:3000:3000 portfolio-test)
           trap 'docker stop "$container"' EXIT
-          curl --retry 10 --retry-connrefused --fail --silent "$PLAYWRIGHT_BASE_URL" -o /dev/null
+          # Docker can reset connections while nginx is still starting.
+          curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 \
+            --fail --silent --show-error "$PLAYWRIGHT_BASE_URL" -o /dev/null
           bun run test --browser=all
