@@ -1,7 +1,6 @@
 ---
 import { createHash } from "node:crypto";
 import { Font } from "astro:assets";
-import BackToTop from "../components/BackToTop.astro";
 
 interface Props {
   title: string;
@@ -15,9 +14,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 // Theme initialization. It has to stay an inline, blocking script in <head>
 // so the theme is set before first paint, and Astro's CSP doesn't hash
 // is:inline scripts, so register its hash here (computed from the code
-// itself, so it can't go stale). It also adds the js class, which lets CSS
-// hide content for the fade-in only when a script will reveal it, and points
-// the browser's theme-color at the page background (bg0 of each theme).
+// itself, so it can't go stale).
 const themeScript = `(function () {
   let theme = "dark";
   try {
@@ -27,12 +24,6 @@ const themeScript = `(function () {
   }
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
-  root.classList.add("js");
-  // If the reveal script never runs (blocked or failed to load), show
-  // everything rather than leave the page blank.
-  setTimeout(function () {
-    if (!window.__fadeObserver) root.classList.remove("js");
-  }, 3000);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme === "light" ? "#fbf1c7" : "#282828");
 })();`;
@@ -102,7 +93,7 @@ Astro.csp?.insertScriptHash(
       import.meta.env.PROD && (
         <script
           is:inline
-          defer
+          async
           src="https://analytics.cerberusrisk.io/script.js"
           data-website-id="89e18473-86da-42a3-80a4-0c58c769cc02"
           data-domains={Astro.site?.hostname}
@@ -110,41 +101,42 @@ Astro.csp?.insertScriptHash(
       )
     }
   </head>
-  <body>
+  <body id="top">
     <a href="#main-content" class="skip-link">
       Skip to main content
     </a>
     <slot />
-    <BackToTop />
 
     <script>
-      // Scroll animations - runs after DOM is ready
-      function initScrollAnimations() {
-        const windowWithObserver = window as Window & {
-          __fadeObserver?: IntersectionObserver;
-        };
-        if (windowWithObserver.__fadeObserver) {
-          windowWithObserver.__fadeObserver.disconnect();
+      // Never hide the initial viewport, or anything before reveal is ready.
+      if (
+        "IntersectionObserver" in window &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        function reveal(block: Element) {
+          block.classList.remove("reveal-pending");
+          observer.unobserve(block);
         }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-        );
 
-        document.querySelectorAll(".fade-in").forEach((el) => {
-          observer.observe(el);
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            // Use the observer's first layout measurement. Some browsers
+            // report a zero-height viewport while parsing the document.
+            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+              reveal(entry.target);
+            } else {
+              entry.target.classList.add("reveal-pending");
+            }
+          }
         });
-        windowWithObserver.__fadeObserver = observer;
-      }
 
-      document.addEventListener("DOMContentLoaded", initScrollAnimations);
-      document.addEventListener("astro:after-swap", initScrollAnimations);
+        for (const block of document.querySelectorAll(".fade-in")) {
+          observer.observe(block);
+          block.addEventListener("focusin", () => reveal(block), {
+            once: true,
+          });
+        }
+      }
     </script>
   </body>
 </html>

@@ -1,10 +1,40 @@
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://bf.cerberusrisk.io",
-  integrations: [sitemap()],
+  integrations: [
+    sitemap(),
+    {
+      name: "early-csp",
+      hooks: {
+        // Astro appends the policy near </head>. Move the generated tag
+        // ahead of the theme script and fonts without changing hashed bytes.
+        "astro:build:done": async ({ dir }) => {
+          const root = fileURLToPath(dir);
+          for (const name of await readdir(root, { recursive: true })) {
+            if (!name.endsWith(".html")) continue;
+            const file = join(root, name);
+            const html = await readFile(file, "utf8");
+            const policy = html.match(
+              /<meta http-equiv="content-security-policy"[^>]*>/i,
+            )?.[0];
+            const charset = html.match(/<meta charset=[^>]+>/i)?.[0];
+            if (!policy || !charset)
+              throw new Error(`Missing CSP or charset in ${name}`);
+            const secured = html
+              .replace(policy, "")
+              .replace(charset, () => charset + policy);
+            await writeFile(file, secured);
+          }
+        },
+      },
+    },
+  ],
   // Hack Nerd Font, subset to Latin (src/assets/fonts). Astro serves the
   // files under hashed names, writes the @font-face rules, and adds a
   // fallback font sized to match, so text doesn't shift when it loads.

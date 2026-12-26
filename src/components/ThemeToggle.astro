@@ -3,6 +3,7 @@
 
 <button
   id="theme-toggle"
+  hidden
   class="p-2 rounded-lg bg-bg0-h hover:bg-bg1 border border-bg2 transition-colors duration-200"
   aria-label="Switch to light theme"
 >
@@ -76,6 +77,7 @@
       return;
     }
     toggle.dataset.bound = "true";
+    toggle.hidden = false;
 
     toggle?.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");

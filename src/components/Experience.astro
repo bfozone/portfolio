@@ -16,7 +16,7 @@ import { experience } from "../data/resume";
     <div class="space-y-8">
       {experience.map((job, index) => (
         <div
-          class="fade-in relative pl-5 sm:pl-8 border-l-2 border-bg2 hover:border-accent transition-colors duration-200"
+          class="fade-in experience-entry relative pl-5 sm:pl-8 border-l-2 border-bg2 hover:border-accent transition-colors duration-200"
           style={`--fade-delay: ${Math.min(index, 4) * 100}ms`}
         >
           <div
@@ -36,9 +36,7 @@ import { experience } from "../data/resume";
                 </p>
                 <p class="text-sm text-fg3">{job.department}</p>
               </div>
-              <span class="font-mono text-sm text-green whitespace-nowrap">
-                {job.period}
-              </span>
+              <span class="font-mono text-sm text-green">{job.period}</span>
             </div>
 
             <ul class="space-y-2">

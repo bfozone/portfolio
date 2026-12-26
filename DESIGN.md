@@ -204,11 +204,11 @@ Warm, low-saturation Gruvbox: brown-blacks and cream, with the bright accents us
 
 ## Layout
 
-One centered column with a 64rem max width (48rem for the log pages and for prose blocks), 16px side padding on mobile and 24px from 640px up. Sections stack vertically with 80px top and bottom padding, except the opening: hero, about, and the log preview sit closer (about 112px and 80px apart) so they read as one block. Sections are reachable from the fixed header by anchor (scroll offset 80px). The experience section breaks the rhythm with a full-width bg0-h band.
+One centered column with a 64rem max width (48rem for the log pages and for prose blocks), 16px side padding on mobile and 24px from 640px up. Sections stack vertically with 80px top and bottom padding, except the opening: hero, about, and the log preview sit closer (about 112px and 80px apart) so they read as one block. The anchor offset follows the measured header height plus 0.5625rem, or 80px at the default text size. The experience section breaks the rhythm with a full-width bg0-h band.
 
 Grids are simple: project cards and skill accordions go to two columns from 768px, a single column below. Gaps are 12px between skill accordions, 24px between project cards, 32px between experience entries. Headings sit 48px above their content (32px on the about and log blocks).
 
-Breakpoints are Tailwind's defaults; only sm (640px) and md (768px) change the layout, and lg (1024px) only grows the hero name. The mobile nav swaps for a full-screen overlay below 640px.
+The main breakpoints use Tailwind’s defaults. Below 40rem, the menu opens a scrollable overlay. Below 15rem, the social links move into that menu and the hero name uses a smaller type size. Without JavaScript, the links remain in the page.
 
 ## Elevation & Depth
 
@@ -235,7 +235,7 @@ Gentle, consistent rounding: 8px on cards, buttons, accordions, and the certific
 - **Hover / Focus:** fill shifts to the accent hover (yellow dark, red light) over 200ms; keyboard focus shows a 2px orange outline 2px out.
 - **Ghost:** transparent with a 1px Ash Border and Parchment text; the border turns orange on hover (hero "GitHub").
 - **Text actions:** mono `> view all entries`, `> demo`, `> github`, `> CQF` links in fg3, turning orange on hover.
-- **Back to top:** fixed bottom right after 400px of scroll; 20px orange arrow in a bordered bg0-h square (12px padding, 8px radius, no shadow); the border turns orange on hover.
+- **Back to top:** a 20px orange arrow in a bordered bg0-h square with 12px padding and an 8px radius. It sits in the footer. At widths of 72rem or more it floats in the right gutter after 400px of scroll.
 
 ### Chips
 
@@ -247,7 +247,7 @@ Gentle, consistent rounding: 8px on cards, buttons, accordions, and the certific
 - **Corner Style:** 8px.
 - **Background:** bg0-h on the page; bg0 when sitting on the bg0-h experience band.
 - **Shadow Strategy:** none (see Flat Ledger Rule).
-- **Border:** 1px Ash Border, orange on hover over 200ms; the card title also turns orange on hover.
+- **Border:** 1px Ash Border. Personal project cards highlight their title and border on hover. Work project cards keep their resting appearance.
 - **Internal Padding:** 24px; nested impact box 12px on bg0 with a 4px radius.
 
 ### Navigation
@@ -259,7 +259,7 @@ Gentle, consistent rounding: 8px on cards, buttons, accordions, and the certific
 
 ### Tabs
 
-- **Style:** mono flags (`--work`, `--personal`) next to the section heading. Active tab is orange with a 2px orange bottom border; inactive is fg3 with a transparent border and orange on hover. Arrow keys move between tabs.
+- **Style:** mono flags (`--work`, `--personal`) next to the section heading. Active tab is orange with a 2px orange bottom border; inactive is fg3 with a transparent border and orange on hover. Arrow keys move between tabs. Tab moves into the active panel. Both categories appear with labels in print and when JavaScript is unavailable.
 
 ### Experience Timeline (signature)
 

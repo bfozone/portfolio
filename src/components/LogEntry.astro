@@ -1,0 +1,42 @@
+---
+import { render } from "astro:content";
+import { formatDate, type LogEntry } from "../lib/log";
+
+interface Props {
+  entry: LogEntry;
+  index: number;
+  archive?: boolean;
+}
+
+const { entry, index, archive = false } = Astro.props;
+const { Content } = await render(entry);
+const { date, tags } = entry.data;
+---
+
+<article
+  id={archive ? entry.id : undefined}
+  class="fade-in border-l-2 border-bg2 hover:border-accent pl-4 py-2 transition-colors duration-200"
+  style={`--fade-delay: ${Math.min(index, 4) * 50}ms`}
+>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+    <a
+      href={`${archive ? "" : "/log/archive/"}#${entry.id}`}
+      class="font-mono text-sm"
+    >
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    </a>
+    {tags && (
+      <div class="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span class="font-mono text-xs text-fg3">
+            <span aria-hidden="true">#</span>
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class="text-fg1 leading-relaxed sm:text-justify">
+    <Content />
+  </div>
+</article>

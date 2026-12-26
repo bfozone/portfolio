@@ -6,18 +6,18 @@ import { projects, personalProjects } from "../data/resume";
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div class="fade-in">
       <div class="flex flex-wrap items-center gap-2 mb-12 font-mono text-sm">
-        <h2 class="text-green whitespace-nowrap">
+        <h2 class="text-green">
           <span aria-hidden="true">&gt;&nbsp;</span>cogitator.projects
         </h2>
         <div
-          class="flex items-center gap-2"
+          class="flex flex-wrap items-center gap-2"
           role="tablist"
+          hidden
           aria-label="Project category"
         >
           <button
             id="tab-work"
-            class="project-tab sm:ml-4 px-2 py-1 whitespace-nowrap text-accent border-b-2 border-accent"
-            data-tab="work"
+            class="project-tab sm:ml-4 px-2 py-1 text-fg3 border-b-2 border-transparent hover:text-accent aria-selected:text-accent aria-selected:border-accent transition-colors"
             role="tab"
             aria-selected="true"
             aria-controls="projects-work"
@@ -27,8 +27,7 @@ import { projects, personalProjects } from "../data/resume";
           </button>
           <button
             id="tab-personal"
-            class="project-tab px-2 py-1 whitespace-nowrap text-fg3 border-b-2 border-transparent hover:text-accent transition-colors"
-            data-tab="personal"
+            class="project-tab px-2 py-1 text-fg3 border-b-2 border-transparent hover:text-accent aria-selected:text-accent aria-selected:border-accent transition-colors"
             role="tab"
             aria-selected="false"
             aria-controls="projects-personal"
@@ -41,24 +40,17 @@ import { projects, personalProjects } from "../data/resume";
     </div>
 
     <!-- Work Projects -->
-    <div
-      id="projects-work"
-      class="projects-content"
-      role="tabpanel"
-      aria-labelledby="tab-work"
-      aria-hidden="false"
-    >
+    <div id="projects-work" class="projects-content">
+      <p class="project-label font-mono text-sm text-fg3 mb-4">--work</p>
       <div class="grid gap-6 md:grid-cols-2">
         {projects.map((project, index) => (
           <div
-            class="fade-in group bg-bg0-h border border-bg2 rounded-lg p-6 hover:border-accent transition-colors duration-200"
+            class="fade-in bg-bg0-h border border-bg2 rounded-lg p-6"
             style={`--fade-delay: ${index * 100}ms`}
           >
-            <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-4">
               <div>
-                <h3 class="text-lg font-semibold text-fg1 group-hover:text-accent transition-colors">
-                  {project.name}
-                </h3>
+                <h3 class="text-lg font-semibold text-fg1">{project.name}</h3>
                 <p class="text-sm text-aqua">{project.subtitle}</p>
               </div>
               <span class="font-mono text-xs text-fg3 whitespace-nowrap">
@@ -100,13 +92,10 @@ import { projects, personalProjects } from "../data/resume";
     </div>
 
     <!-- Personal Projects -->
-    <div
-      id="projects-personal"
-      class="projects-content hidden"
-      role="tabpanel"
-      aria-labelledby="tab-personal"
-      aria-hidden="true"
-    >
+    <div id="projects-personal" class="projects-content">
+      <p class="project-label font-mono text-sm text-fg3 mb-4 mt-8">
+        --personal
+      </p>
       <div class="grid gap-6 md:grid-cols-2">
         {personalProjects.map((project, index) => (
           <div
@@ -132,7 +121,7 @@ import { projects, personalProjects } from "../data/resume";
               ))}
             </div>
 
-            <div class="flex gap-4 font-mono text-sm">
+            <div class="flex flex-wrap gap-4 font-mono text-sm">
               {project.demo && (
                 <a
                   href={project.demo}
@@ -161,50 +150,50 @@ import { projects, personalProjects } from "../data/resume";
   </div>
 </section>
 
+<style>
+  [role="tabpanel"] .project-label {
+    display: none;
+  }
+</style>
+
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>(".project-tab");
-  const contents = document.querySelectorAll(".projects-content");
+  const tablist = document.querySelector<HTMLElement>(
+    "#projects [role=tablist]",
+  )!;
+  const tabs = Array.from(
+    tablist.querySelectorAll<HTMLButtonElement>(".project-tab"),
+  );
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-tab");
+  function selectTab(selected: HTMLButtonElement) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(
+        tab.getAttribute("aria-controls")!,
+      )!;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.classList.toggle("hidden", !active);
+      panel.tabIndex = active ? 0 : -1;
+    }
+  }
 
-      // Update tab styles
-      tabs.forEach((t) => {
-        t.classList.remove("text-accent", "border-accent");
-        t.classList.add("text-fg3", "border-transparent");
-        t.setAttribute("aria-selected", "false");
-        t.setAttribute("tabindex", "-1");
-      });
-      tab.classList.remove("text-fg3", "border-transparent");
-      tab.classList.add("text-accent", "border-accent");
-      tab.setAttribute("aria-selected", "true");
-      tab.setAttribute("tabindex", "0");
-
-      // Show/hide content
-      contents.forEach((content) => {
-        content.classList.add("hidden");
-        content.setAttribute("aria-hidden", "true");
-      });
-      const activePanel = document.getElementById(`projects-${target}`);
-      activePanel?.classList.remove("hidden");
-      activePanel?.setAttribute("aria-hidden", "false");
-    });
-
-    // Roving tabindex leaves only the selected tab in the Tab order, so the
-    // ARIA tabs pattern needs arrow keys to reach the others.
-    tab.addEventListener("keydown", (e) => {
-      const i = Array.from(tabs).indexOf(tab);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
       const next = {
-        ArrowRight: (i + 1) % tabs.length,
-        ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
         Home: 0,
         End: tabs.length - 1,
-      }[e.key];
+      }[event.key];
       if (next === undefined) return;
-      e.preventDefault();
+      event.preventDefault();
       tabs[next].focus();
-      tabs[next].click();
+      selectTab(tabs[next]);
     });
   });
+  selectTab(tabs[0]);
+  tablist.hidden = false;
 </script>
